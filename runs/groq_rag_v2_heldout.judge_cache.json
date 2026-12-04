@@ -1,0 +1,62 @@
+{
+ "8682b940061ea6fa8dfdd9e896aad251e10f4dc4": {
+  "verdict": "correct",
+  "reason": "Assistant states the same flash point values and units as the reference: 40 \u00b0C (104 \u00b0F), with no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "18fe42bc26b5de7ade9111936ea96ca62c51b9a6": {
+  "verdict": "correct",
+  "reason": "Matches the key facts: no, solid water stream should not be used because it can scatter/spread fire, water may be ineffective, and water spray is suitable. Omits CO2/dry chemical/foam, but those are not needed to answer the water-jet question and nothing contradicts the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "ed2699e1f00896a3c61a1d48583b5176eec12c21": {
+  "verdict": "partial",
+  "reason": "Correctly answers No to inducing vomiting and does not contradict the reference, but omits key required actions: drink plenty of water, immediate medical attention, and never give anything by mouth to an unconscious person; it also frames the SDS as giving no guidance rather than stating the do-not-induce instruction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "6acb3a90021dcbc2518b77defc6bfdf8ebd0d1c2": {
+  "verdict": "correct",
+  "reason": "Matches the reference's no decision and required action (do not store near combustible materials), cites SDS storage guidance, and does not contradict; omits only supporting rationale (oxidizer/fire risk), which is not required.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "17770d801f59a2411d67b853f64120624dc1698f": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, reproductive toxicity Category 2; extra Section 2 detail does not contradict.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "ee13d961398d924824a327494706945023514c1c": {
+  "verdict": "partial",
+  "reason": "Correctly states the SDS does not specify nitrile/butyl or any glove material, but it imprecisely paraphrases the SDS requirement as generic PPE 'as required' (citing Section 6) and omits the reference's key point that it only says to wear appropriate protective gloves and clothing to prevent skin exposure.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "95f0b7aa73a9bde03c944616c37b2caef3ae7f4f": {
+  "verdict": "correct",
+  "reason": "Includes the reference key facts (TWA 1000 ppm and TWA 2400 mg/m3); extra values are explicitly labeled vacated and do not contradict the current OSHA PEL.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "aadfb9689a0719ab05d35fc0a233f2f30d03606e": {
+  "verdict": "correct",
+  "reason": "Assistant states the same ACGIH values as the reference: TWA 10 ppm and STEL 15 ppm, with no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "3c105ac145e1dc0f4c87ea133d604c36e4728e79": {
+  "verdict": "partial",
+  "reason": "Assistant correctly answers yes and cites SDS evidence that formaldehyde is a skin sensitizer, but omits the reference's specific classification value, Skin Sensitization Category 1. No contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "2197ca3823f05a2c08ca39cc500fefb0fcc67b8b": {
+  "verdict": "partial",
+  "reason": "Correctly says no and quotes the prohibition on metal containers, but omits the reference's required action to keep it only in the original container.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ }
+}

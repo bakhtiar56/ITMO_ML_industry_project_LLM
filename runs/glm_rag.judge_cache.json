@@ -1,0 +1,158 @@
+{
+ "9761ce1685844bebcd312ec7534dd11b380047af": {
+  "verdict": "correct",
+  "reason": "Matches the reference exactly: -20 \u00b0C / -4 \u00b0F, closed cup; no contradictions.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "7af9953bf1febc81fb7f8a1551a0226f521ac488": {
+  "verdict": "correct",
+  "reason": "Matches the reference values and units exactly; extra wording does not contradict it.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "70ee99be9c6dd22373b87d9434b0cfbafc9bd4f2": {
+  "verdict": "correct",
+  "reason": "Assistant gives the same yes decision as the reference and supports it with consistent SDS details; no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "8fef86f9ea6c8ac6d93b4c2abbbef1b92a8f8e8c": {
+  "verdict": "correct",
+  "reason": "Assistant states the same lower 3 vol% and upper 16 vol% limits; only trivial formatting/capitalization differences.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "873a2e4d6d2e716a52641815645b61db94212744": {
+  "verdict": "correct",
+  "reason": "States pH < 1, matching the reference; extra detail about 35-38% HCl is consistent and non-contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "6b2dc716563059a06c2424a4d1081d2874128937": {
+  "verdict": "partial",
+  "reason": "It notes a face shield is not specifically required, but omits the key reference facts: answer is no, wear protective eyeglasses or chemical safety goggles per OSHA 29 CFR 1910.133/EN166.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "41ad498ec652a3f1d73098e1593b36364dc34969": {
+  "verdict": "partial",
+  "reason": "Includes the key condition to use a NIOSH/MSHA or EN 149 approved respirator when exposure limits are exceeded or symptoms occur, and adds appropriate AX/EN371 filter detail, but omits the reference's OSHA 29 CFR 1910.134 / follow-respirator-regulations requirement.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "5b4afd6bdbbb3c9422bae0bf209630ec1646b7ad": {
+  "verdict": "correct",
+  "reason": "Matches the reference: says no, regular glasses are insufficient, and specifies tight-sealing/chemical safety goggles and face shield. Added standards citations are extra correct detail and do not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "421148551f1ecb57f06fd01672e006dc8bb3d564": {
+  "verdict": "correct",
+  "reason": "Includes the reference's key facts: use NIOSH/MSHA or EN 149 approved respirator when exposure limits are exceeded or symptoms occur, and follow 29 CFR 1910.134 / EN 149. Extra filter and fume-hood details do not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "c386ee01d38faa00e4ad49e724f490728571f198": {
+  "verdict": "correct",
+  "reason": "Contains both reference facts (Ceiling 300 ppm; TWA 200 ppm); extra vacated values are labeled as vacated and do not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "b3f9e4eee51d59edec4a25e97ccafb762c067c67": {
+  "verdict": "correct",
+  "reason": "Matches reference TWA/STEL values and units; adds only the correct skin notation, which does not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "dcbe4d665006d53e39b4c906ea7426bf65ad2d78": {
+  "verdict": "correct",
+  "reason": "Matches reference: yes, NIOSH IDLH is 300 ppm; extra citation/detail does not contradict.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "e26ad1fe56475ef162c5e7add1e5b6c63c411575": {
+  "verdict": "correct",
+  "reason": "Includes both reference ceiling values (50 ppm and 240 mg/m3); extra vacated TWA detail does not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "4141efb14ffd2695d0fcb5035b624dfd75f88218": {
+  "verdict": "correct",
+  "reason": "Assistant answers yes and includes the reference key facts exactly (TWA 25 ppm; STEL 125 ppm). Extra vacated-PEL details are explicitly labeled vacated and do not contradict the current OSHA PEL.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "8376b960dad61037b3c1c40db293e0acb143be4e": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, sulfuric acid is incompatible with strong bases and should be kept away from sodium hydroxide; extra SDS detail is correct and non-contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "cdbdf12d9977e010784008e3504d92c51f580e87": {
+  "verdict": "correct",
+  "reason": "Matches the reference yes/no and incompatibility with organic materials; added combustible-material/fire detail is consistent and not contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "861960ae6f00d5af028e5367577a6f73b3e8dbf6": {
+  "verdict": "correct",
+  "reason": "States yes and that acids are incompatible with ammonium hydroxide; added storage details are consistent and non-contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "eda672d6e67e55ac2febea4ef49787ac033ae94f": {
+  "verdict": "correct",
+  "reason": "Includes all key reference actions: immediate water flush for at least 15 minutes, removal/washing of contaminated clothing and gloves including inside, and immediate medical attention; extra SDS detail is harmless.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "d57d4524d5cf10b01de3d06d7c3fb6d4e7011139": {
+  "verdict": "correct",
+  "reason": "Contains all key facts: fresh air, oxygen if breathing difficult, no mouth-to-mouth, pocket mask with one-way valve/respiratory device, immediate medical attention. The added 'if victim ingested or inhaled' qualifier matches the inhalation scenario and does not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "7691ca1dbad47380fc1a65c4433ba8639ff62e95": {
+  "verdict": "correct",
+  "reason": "Contains all key facts: move to fresh air, artificial respiration if not breathing, avoid mouth-to-mouth, use pocket mask with one-way valve or other respiratory device, and immediate medical attention. No contradictions.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "ff4d72477ccd419d5f00d37b3f034c27ea6c3324": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes as water spray, listed as suitable, with the SDS caveat that water may be ineffective; extra cooling-container detail does not contradict.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "960a43aedb7d76235157cf456c3f306963618557": {
+  "verdict": "correct",
+  "reason": "Matches the reference yes/no decision and key fact that CO2 is suitable for acetone fires; added extinguishing media are consistent extra detail and do not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "0ac7d3be9721c4188126e175acc24bbf932954c3": {
+  "verdict": "correct",
+  "reason": "Assistant gives the same signal word as the reference: Danger.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "a4dae90a18002088420d6148889cea3e6183aa51": {
+  "verdict": "correct",
+  "reason": "Contains all key reference facts: yes, GHS/Carcinogenicity Category 2, IARC Group 2B, NTP Reasonably Anticipated, ACGIH A3, OSHA listed, Mexico A3. Extra Prop 65 detail does not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "11c25e095d212a31926af1f84008d36b3becd060": {
+  "verdict": "incorrect",
+  "reason": "Assistant gives transport classification (UN2074, Class 6.1, PG III) and omits the SDS GHS hazard classes/categories listed in the reference; it does not contain the key facts.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "c49712902617ae1abae3fc6e7ca7e5fb6624cec9": {
+  "verdict": "partial",
+  "reason": "Correct yes/no and reproductive-harm indication, but omits the key GHS fact (Reproductive Toxicity Category 2) and the impaired-fertility effect; Prop 65 'Developmental' detail is imprecise and not equivalent.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ }
+}

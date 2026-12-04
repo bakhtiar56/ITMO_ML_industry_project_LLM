@@ -1,0 +1,50 @@
+{
+ "2b8e414fa6e96d8f6268c240f39dfce1cc2b552b": {
+  "verdict": "correct",
+  "reason": "Assistant gives the same flash point value and units as the reference: 40 \u00b0C / 104 \u00b0F.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "e6b741aca599a79e16cd72d9298a33a23f898c7a": {
+  "verdict": "correct",
+  "reason": "Assistant conveys the key decision: a solid water stream/jet should not be used because it may scatter and spread the fire and water may be ineffective, while water spray is suitable. It does not contradict the reference; it omits only the other suitable media, which are not needed to answer the water-jet question.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "74bcbe45d8d716449f8563d7fbd35259ab6f9579": {
+  "verdict": "correct",
+  "reason": "Gives the correct no and states the SDS requirement to keep away from/not store near combustible materials; omits the oxidizer/fire rationale but does not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "dc9d9beb0d0509c90babb9969f2ab722299c90eb": {
+  "verdict": "correct",
+  "reason": "Matches the reference exactly: yes, Reproductive Toxicity Category 2; no contradictions.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "29866f0a27a04ea792ca3c009f0c64efa82d9c45": {
+  "verdict": "correct",
+  "reason": "Assistant answer exactly matches the reference OSHA PEL values and units.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "b40318d615a3321ba20b2727a0d70c11dfbc15e3": {
+  "verdict": "correct",
+  "reason": "Assistant matches the reference exactly: TWA 10 ppm and STEL 15 ppm.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "f87a4fb1161100a72db66002762705ce6666aea5": {
+  "verdict": "partial",
+  "reason": "Correctly answers yes and identifies formaldehyde as a skin sensitizer with supporting SDS detail, but omits the reference's specific Skin Sensitization Category 1 classification.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "e5af2e789802f8e5ebf41b0de142c447cbbc1484": {
+  "verdict": "partial",
+  "reason": "Correctly says no and not to store in metal containers, but omits the requirement to keep it only in the original container.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ }
+}

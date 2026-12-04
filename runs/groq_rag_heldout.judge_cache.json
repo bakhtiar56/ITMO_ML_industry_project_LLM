@@ -1,0 +1,50 @@
+{
+ "1bfc01ba464c2f3f46e9cd5584b936365d9161e6": {
+  "verdict": "correct",
+  "reason": "Assistant states the same flash point values and units as the reference: 40 \u00b0C / 104 \u00b0F.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "bdc54315dc5a1d430b552e923121eb1b568de4cc": {
+  "verdict": "correct",
+  "reason": "Assistant correctly states a water jet/solid stream is ineffective and can scatter the fire and is not recommended, while water spray can be used; no contradiction. It omits other suitable media but that is not central to the yes/no question.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "0d0bed7d10388744dde30f7fb96cb54f1dd83ba3": {
+  "verdict": "partial",
+  "reason": "Correctly says no and not near combustibles, but omits the oxidizer/incompatibility and fire-risk rationale from the reference; no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "9bed7868bca7625d86cb1f1afb100780bbf515f3": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, Reproductive Toxicity Category 2; no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "46ec50973af49efe58169be7f7113ecf5c69dd6f": {
+  "verdict": "correct",
+  "reason": "Includes the reference key facts (TWA 1000 ppm and TWA 2400 mg/m3); the additional values are explicitly labeled vacated and do not contradict the current OSHA PEL.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "cb2c82d5cec23461a8b2d5555d6686b1e91366f0": {
+  "verdict": "correct",
+  "reason": "Matches reference exactly: ACGIH TWA 10 ppm and STEL 15 ppm; no contradictions.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "e7a3a240effbeadb8816c9eeeb3a98ff641bfe82": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, formaldehyde is a skin sensitizer, Category 1; wording is slightly abbreviated but not contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "5ba52790fea84a61b01ec87c25e5b69bde7787be": {
+  "verdict": "partial",
+  "reason": "Correctly says no and not to store in metal containers, but omits the reference requirement to keep it only in the original container.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ }
+}

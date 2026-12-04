@@ -12,3 +12,11 @@
  "gold_citation": {"doc": "sodium_azide_fisher.pdf", "section": 10, "page": 5},
  "also_cited": [{"doc": "sodium_azide_fisher.pdf", "section": 2, "page": 2}],
  "category": "compatibility", "answerable": true, "labeler": "bakhtiar"}
+
+
+
+##Cross-check causes
+id 15: Category mismatch, Cause: Partial answer is mentioned. Fixed it to answer the question partially.
+id 20: fact mismatch, Cause: Bakhtiar added vacated values alongside ceiling. Removed the vacated marked values.
+id 23: fact mismatch, Cause: Mustafa cited it as unanswerable. Fixed it as answerable and added the correct fact with citation.
+id 25: fact mismatch, Cause: Mustafa wrote sodium hydroxide instead of Strong base (this is mentioned in the SDS). Fixed by referring to sodium hydroxide as strong base as referred to in SDS.

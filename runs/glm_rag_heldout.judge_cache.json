@@ -1,0 +1,50 @@
+{
+ "cb40a39e2bfb7dcbc4f1a86dd49bc2035f772fc3": {
+  "verdict": "correct",
+  "reason": "Matches the reference flash point values and units; the added note that the method is unspecified does not contradict it.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "b915c72004d73aced22a803a1dd623d4c0f1285d": {
+  "verdict": "correct",
+  "reason": "Matches the reference: no, solid water stream may scatter/spread fire and water may be ineffective; lists water spray, CO2, dry chemical, alcohol-resistant foam. No contradictions.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "4647534aab52b8e25d9f84aac6d626d8ffc8557a": {
+  "verdict": "correct",
+  "reason": "Matches the reference: says no, identifies potassium permanganate as an oxidizer, and states it may ignite/must be kept away from combustibles. Extra storage detail does not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "f74e9c4ab394d919f7b977e186d93faf00039e93": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, Reproductive Toxicity Category 2; extra detail is consistent and non-contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "46ec50973af49efe58169be7f7113ecf5c69dd6f": {
+  "verdict": "correct",
+  "reason": "Includes the reference OSHA PEL values (TWA 1000 ppm and TWA 2400 mg/m3); extra vacated limits are labeled as vacated and do not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "2f3da7b04bf615d9ed120aaee2e3a16a1578bdff": {
+  "verdict": "correct",
+  "reason": "Assistant states the same ACGIH limits as the reference: TWA 10 ppm and STEL 15 ppm, with no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "ec5c2b87a453b92034c657c336bd3d1ba729cd13": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, skin sensitization Category 1; extra supporting detail does not contradict it.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "ed18ea8e62a715bfbd68f82fbc584468927c706b": {
+  "verdict": "correct",
+  "reason": "Matches the reference: says no, do not store in metal containers, keep in original container; extra incompatible-materials detail does not contradict.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ }
+}

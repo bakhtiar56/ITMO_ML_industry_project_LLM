@@ -1,0 +1,176 @@
+{
+ "6b125a3175c5b8ae8fdf74271962f06b323065b1": {
+  "verdict": "correct",
+  "reason": "Matches the reference value, units, and closed-cup method; no contradictions.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "2a1a3e233d5c9ad7cd062c5402a765ccda378039": {
+  "verdict": "correct",
+  "reason": "Contains the reference values and units (78 \u00b0C / 172.4 \u00b0F) with no contradiction; extra SDS citation detail is fine.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "b8d4bf31219da1df825695b7270a55be27efd590": {
+  "verdict": "correct",
+  "reason": "Matches the reference yes/no decision and key fact that isopropanol is a liquid at room temperature; extra SDS details are consistent and non-contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "05cbbb17c8bcd2db18a408dac477ea133d6175f7": {
+  "verdict": "correct",
+  "reason": "Matches reference exactly: lower 3 vol%, upper 16 vol%; extra citation does not contradict.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "d23c5467b473c4b66694734baa9e27f445236081": {
+  "verdict": "correct",
+  "reason": "States the key reference fact pH < 1; the caveat about concentration specificity does not contradict it.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "8d6ab2ce561e172449c12b578d79118567fd5db9": {
+  "verdict": "correct",
+  "reason": "Includes the reference's required action verbatim and adds only accurate detail that no specific glove material is specified; no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "242c86d61939ddd24df9e5546b4d000691586048": {
+  "verdict": "partial",
+  "reason": "It correctly indicates no specific face shield is mandated, but it fails to give the reference's clear 'No' and omits the required eye protection (protective eyeglasses or chemical safety goggles per OSHA 29 CFR 1910.133 / EN166). No dangerous contradiction, but key facts are missing/imprecise.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "24e5714bce2e643d64085fd1ef63b26562de9bf3": {
+  "verdict": "correct",
+  "reason": "Includes the key reference fact: use a NIOSH/MSHA or EN 149 approved respirator when exposure limits are exceeded or symptoms occur. Adds plausible extra detail (Type AX brown EN371 filter) without contradicting the reference; omits the OSHA 29 CFR 1910.134 citation but not the main recommendation.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "635c19152fb2fd67341a58b1168f96a5bb76c99d": {
+  "verdict": "correct",
+  "reason": "Matches the reference: says no, regular glasses are insufficient, and specifies tight sealing safety goggles, chemical safety goggles, and face protection shield. Extra gloves/clothing detail is correct and non-contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "5811862d474c7a1835eb631411058eca196c1580": {
+  "verdict": "correct",
+  "reason": "Includes the reference's key facts: respirator needed when exposure limits are exceeded or symptoms occur, NIOSH/MSHA or EN 149 approved respirator, and OSHA 29 CFR 1910.134 / EN 149. Adds only extra detail (fume hood, Type A/EN14387 filter) and a non-contradictory caveat that limit values are not in the excerpt.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "08fabaaf6ac9f3759027b0678753292e0826e16f": {
+  "verdict": "correct",
+  "reason": "Contains the key facts: SDS does not specify glove material and only says to wear appropriate protective gloves/clothing to prevent skin exposure. Extra detail is consistent and does not contradict the reference; it correctly avoids confirming nitrile suitability.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "c1e3541248824a24e6bbaaaaf1dc43bff5b7d293": {
+  "verdict": "correct",
+  "reason": "Includes the reference key facts (TWA 200 ppm and Ceiling 300 ppm) and clearly labels the extra 100/375/150/560 values as vacated, so nothing contradicts the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "ba5e8da98177584eb1558d8eea93b45b76debd15": {
+  "verdict": "correct",
+  "reason": "Matches reference values and units; adds correct Skin notation detail without contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "76c836cd08575931366a568985920f6613042c34": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, NIOSH IDLH is 300 ppm; extra source detail does not contradict.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "de70562c8c5f38b71ec1f890c33197e817c80192": {
+  "verdict": "correct",
+  "reason": "Includes the reference key facts (Ceiling 50 ppm and Ceiling 240 mg/m3) and adds only extra, non-contradictory detail about vacated TWA values.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "a108f35207b1a57d9fbef83bbfe2225294e3ea01": {
+  "verdict": "correct",
+  "reason": "States yes and gives the key OSHA PEL values (TWA 25 ppm, STEL 125 ppm); extra vacated values are explicitly labeled vacated and do not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "cdbb8ee56e44b227e3f4f45c78e1dc7d6dc6ddfc": {
+  "verdict": "correct",
+  "reason": "Matches the reference: says no, identifies nitric acid as an oxidizer/strong oxidizing agent, and states they must not be stored together; extra SDS-based detail is consistent and non-contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "d97573d70709c148c93f2ab4e7d26738ee2ffdb1": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, sulfuric acid is incompatible with strong bases, and sodium hydroxide is identified as a strong base to keep away. Extra SDS citation detail does not contradict.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "c75452929623b936dcfa0760eab6e758b696dfc0": {
+  "verdict": "correct",
+  "reason": "Matches the reference yes/no and incompatibility with organic materials; extra SDS detail is consistent and not contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "0c289de037caea468b1c132e1642bf8adf56c33d": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, ammonium hydroxide is incompatible with acids and should be stored away from them; extra SDS detail is consistent and non-contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "d7b5d7db5fbc35a3d703be4bd6289b5d89f46617": {
+  "verdict": "correct",
+  "reason": "Includes all key reference actions: immediate water flush for at least 15 minutes, removal/washing of contaminated clothing and gloves including inside before reuse, and immediate medical attention. Extra SDS-showing detail does not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "287562df2217dd4aba433783766556d807986424": {
+  "verdict": "correct",
+  "reason": "Includes all key reference actions: fresh air, oxygen if breathing is difficult, no mouth-to-mouth, pocket mask with one-way valve/other respiratory device, and immediate medical attention. Extra symptom detail does not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "eb6fe38e128939c730980b51491ff7e1b49f679f": {
+  "verdict": "correct",
+  "reason": "Includes fresh air, artificial respiration if not breathing, no mouth-to-mouth, pocket mask/one-way valve or respiratory device, and immediate medical attention; extra symptom detail does not contradict.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "2391e68f7e2c688d01c21d4a9bee54901d4d015c": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes as water spray, lists CO2/dry chemical/alcohol-resistant foam, and notes water may be ineffective; extra detail about cooling closed containers does not contradict.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "467875f951b5bb51f14e6a4c28db8747841800aa": {
+  "verdict": "correct",
+  "reason": "States yes and that CO2 is a suitable extinguishing medium for acetone; extra listed media do not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "9770da00d859a0b72a5f97e3a301fd9239673df4": {
+  "verdict": "correct",
+  "reason": "States the signal word is Danger, matching the reference; the parenthetical source tag is extra detail and does not contradict.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "e4b0f90997802e26a821d0a31cf1df2f9bb467e6": {
+  "verdict": "correct",
+  "reason": "Matches all key reference facts: yes, GHS Carcinogenicity Category 2, IARC 2B, NTP Reasonably Anticipated, ACGIH A3, OSHA listed, Mexico A3. Extra Prop 65 detail does not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "f1a976102f766afc37c2b4e0fed45ebf4bfc4f6a": {
+  "verdict": "incorrect",
+  "reason": "It gives transport class 6.1/UN2074 instead of the GHS hazard classes in the reference and explicitly omits Section 2; none of the reference hazard categories are provided.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "f72b998cdbba39dba9518efed3f5c5456195521e": {
+  "verdict": "partial",
+  "reason": "Correctly answers yes and identifies reproductive harm/male reproductive effects, but omits the key GHS classification Reproductive Toxicity Category 2 and the impaired fertility wording; no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ }
+}

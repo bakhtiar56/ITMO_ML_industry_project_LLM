@@ -1,0 +1,50 @@
+{
+ "3d36fd262356a71d1da587c94e64d18bfd369844": {
+  "verdict": "correct",
+  "reason": "Assistant gives the reference flash point values and units exactly; the parenthetical does not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "86f356b2ca8d87a45959e561ae2bc89d8ba58bda": {
+  "verdict": "correct",
+  "reason": "Matches the reference: no, solid water stream/jet may be ineffective and can spread fire; suitable media listed are water spray, CO2, dry chemical, alcohol-resistant foam. Minor wording overgeneralizes 'water' but does not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "7d5da1cd89c9f3f148c4d7dcf1660b8c0291a094": {
+  "verdict": "correct",
+  "reason": "Matches the reference: says no, identifies potassium permanganate as an oxidizer, states combustibles are incompatible/must be kept away, and notes fire/ignition risk. Extra SDS quotes are consistent and non-contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "7ba59a9505314b4d983239352d67e9e7a383ef2a": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, Reproductive Toxicity Category 2; added SDS section detail does not contradict.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "fb506daead4020a6ce7a7266413d9fd6c79ea13c": {
+  "verdict": "correct",
+  "reason": "Includes the reference key facts (TWA 1000 ppm and TWA 2400 mg/m3) and explicitly identifies them as the current OSHA PEL; extra vacated-limit detail is labeled non-enforceable and does not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "2f3da7b04bf615d9ed120aaee2e3a16a1578bdff": {
+  "verdict": "correct",
+  "reason": "Matches the reference exactly: TWA 10 ppm and STEL 15 ppm, with no contradictions.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "ea35676dbce55c15b8e7d055c47b9ab2f5641d35": {
+  "verdict": "correct",
+  "reason": "States yes and Skin Sensitization Category 1, matching the reference; extra SDS detail is consistent and non-contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "4bba45d4e6e711fff3ac6acac5428a079cd3ae0d": {
+  "verdict": "correct",
+  "reason": "Matches the reference exactly: no metal containers, keep in original container; extra detail does not contradict.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ }
+}

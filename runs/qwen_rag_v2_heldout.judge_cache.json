@@ -1,0 +1,50 @@
+{
+ "3058b7f19fa9f25e107292ab8b487877b27e798a": {
+  "verdict": "correct",
+  "reason": "Matches the reference flash point exactly: 40 \u00b0C / 104 \u00b0F.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "6d945e41921ab3f8ef135d9b87526b1536fc85b4": {
+  "verdict": "correct",
+  "reason": "Matches the reference: answers no, cites water may be ineffective and the solid-stream warning, and distinguishes water spray from a water jet. Omits other suitable media but adds no contradiction and answers the question.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "c333c4099e27216a76918293f8e23d54ec0da429": {
+  "verdict": "correct",
+  "reason": "Matches the reference: says no, cites combustible material as incompatible, and states to keep away/not store near combustibles; no contradiction. It omits the explicit oxidizer/fire-risk wording but retains the key decision and required action.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "2bd02db301a24f34eb415f14cfbe41339467af15": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, Reproductive Toxicity Category 2; extra SDS section detail and unborn-child note are consistent and non-contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "3e791c584437d3442dff8e706186939073b06c2b": {
+  "verdict": "correct",
+  "reason": "Contains the reference key facts (TWA 1000 ppm and TWA 2400 mg/m3) and only adds clearly labeled vacated values without contradicting the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "88538db0ec420eff62f329fa6da557e55fc4f530": {
+  "verdict": "correct",
+  "reason": "Assistant states the same ACGIH values as the reference: TWA 10 ppm and STEL 15 ppm, with no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "6affd41737b4b00dde3d21bc2efa1362da345fea": {
+  "verdict": "partial",
+  "reason": "Correctly answers yes and indicates formaldehyde is a skin sensitizer, but omits the reference's key classification detail: Skin Sensitization Category 1. No contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "f7d68671524fd0b96dd3e887e3023d411ae601c4": {
+  "verdict": "partial",
+  "reason": "Correctly says no and not to store in metal containers, but omits the required action to keep it only in the original container.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ }
+}

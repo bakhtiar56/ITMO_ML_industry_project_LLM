@@ -1,0 +1,132 @@
+{
+ "bf3a02af069a09afb2911ff162664837f5c6d17b": {
+  "verdict": "correct",
+  "reason": "Matches reference values (-20 \u00b0C / -4 \u00b0F) and correctly specifies closed cup method.",
+  "judge": "glm"
+ },
+ "20e7edcd852842fe2a9a6470f4b0e201a91c38ac": {
+  "verdict": "correct",
+  "reason": "Exact match with reference: 78 \u00b0C / 172.4 \u00b0F.",
+  "judge": "glm"
+ },
+ "642fcb46defff2dc3e25e23f7b0aa6f1e1616ce8": {
+  "verdict": "correct",
+  "reason": "Affirms isopropanol is a liquid at room temperature, matching the reference; extra SDS detail is consistent.",
+  "judge": "glm"
+ },
+ "9b1565c0df5f925cc922c2c918058555ba205092": {
+  "verdict": "correct",
+  "reason": "Both lower (3 vol%) and upper (16 vol%) explosive limits match the reference exactly.",
+  "judge": "glm"
+ },
+ "e7ffe8494cc45a5eabfcce56eb9a77518be9e4e7": {
+  "verdict": "correct",
+  "reason": "States pH is '< 1', matching the reference; the caveat about 37% is a harmless clarification.",
+  "judge": "glm"
+ },
+ "86d86156e3d0a245cf82d5fab7f99b62b17696d6": {
+  "verdict": "correct",
+  "reason": "The answer conveys the reference's key fact (wear appropriate protective gloves and clothing to prevent skin exposure) and accurately notes the SDS does not specify a glove material; no contradiction.",
+  "judge": "glm"
+ },
+ "d9a3567975432edc2194e2e34ae31a5b2095d5a1": {
+  "verdict": "partial",
+  "reason": "Does not give the clear 'No' answer or the specific goggle/eyewear recommendation (29 CFR 1910.133 / EN 166); vaguely states face protection is required, which is imprecise but not a dangerous contradiction.",
+  "judge": "glm"
+ },
+ "0dffae70a2279fc7a0b4748fc5061b2fb333aa5d": {
+  "verdict": "correct",
+  "reason": "Contains the key recommendation (NIOSH/MSHA or EN 149 approved respirator) and adds accurate extra detail (EN 371 Type AX brown filter); no contradictions.",
+  "judge": "glm"
+ },
+ "1f8be017c50d3812f0edf11640038c0869a4f51b": {
+  "verdict": "correct",
+  "reason": "Answer correctly says no and cites the required eye/face protection (chemical safety goggles, tight sealing goggles, face shield) matching the reference.",
+  "judge": "glm"
+ },
+ "8c4d1530e3f8813159ee9c3192475fda27491085": {
+  "verdict": "partial",
+  "reason": "Gives the correct respirator recommendation (NIOSH/MSHA or EN 149 approved, use if limits exceeded or symptoms occur) plus extra correct filter detail, but omits the explicit 'Yes' decision and the OSHA 29 CFR 1910.134 regulation reference.",
+  "judge": "glm"
+ },
+ "d5ae0f6d36cf4bdf5091fcc6e427a6791b2236c8": {
+  "verdict": "correct",
+  "reason": "Contains both key reference values (Ceiling 300 ppm, TWA 200 ppm); the additional vacated PELs are accurate extra detail and do not contradict the reference.",
+  "judge": "glm"
+ },
+ "e5e7dfec065ce76ef8e06e6f658f922648fac43e": {
+  "verdict": "correct",
+  "reason": "Contains both TWA (200 ppm) and STEL (250 ppm) values matching the reference; the skin notation is accurate extra detail.",
+  "judge": "glm"
+ },
+ "03fcd2f829d313107df7dea09ccdc3acde83618a": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, NIOSH IDLH 300 ppm; no contradictions.",
+  "judge": "glm"
+ },
+ "dff794f47fb91e1acd82aa02787339ff4fbb12ad": {
+  "verdict": "correct",
+  "reason": "Contains the reference ceiling limits (50 ppm; 240 mg/m3); the additional vacated TWA values are extra correct detail, not a contradiction.",
+  "judge": "glm"
+ },
+ "3d8fbc348836f2ef47e4c1349438e93b3ab02417": {
+  "verdict": "correct",
+  "reason": "Confirms OSHA PEL exists and matches reference values (TWA 25 ppm, STEL 125 ppm); extra vacated values are accurate additional detail, no contradictions.",
+  "judge": "glm"
+ },
+ "dbd8d6d2257eafd8028f5412e301f82b2288749c": {
+  "verdict": "correct",
+  "reason": "Gives the correct 'No' decision and correctly identifies nitric acid as a strong oxidizing agent incompatible with ethanol, matching the reference with added supporting detail.",
+  "judge": "glm"
+ },
+ "eb95383d45fffd8cca68d70a9c7c02bb0a5894ff": {
+  "verdict": "correct",
+  "reason": "Affirms yes and cites acids as incompatible, matching the reference; extra SDS detail is fine.",
+  "judge": "glm"
+ },
+ "78a269416b488408b9e82cd53b20b3c2372afeb2": {
+  "verdict": "correct",
+  "reason": "The question asks for the first step, and the answer correctly states the key action: immediate washing with plenty of water for at least 15 minutes. Omitted details (clothing removal, medical attention) are follow-up steps beyond the scope of the question.",
+  "judge": "glm"
+ },
+ "fbbb066e6006f205cf259c51e45461865bfad9c1": {
+  "verdict": "correct",
+  "reason": "Matches the reference: move to fresh air, give oxygen if breathing is difficult, no mouth-to-mouth (use pocket mask with one-way valve), immediate medical attention required.",
+  "judge": "glm"
+ },
+ "3c33edd626631fdcd5d064bda97dc79526088494": {
+  "verdict": "correct",
+  "reason": "Covers all key facts: move to fresh air, artificial respiration with pocket mask/one-way valve, no mouth-to-mouth, immediate medical attention; extra SDS note is fine.",
+  "judge": "glm"
+ },
+ "6681cb1955d31b7ad49a22611f07e5dfa4c8bd13": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes decision, water spray listed as suitable, and the caveat that water may be ineffective; extra detail about cooling containers is accurate and non-contradictory.",
+  "judge": "glm"
+ },
+ "b8615a044e34bdd1679330d5eea24cd540647acd": {
+  "verdict": "correct",
+  "reason": "Matches the reference: confirms CO2 is suitable for acetone fire with no contradictions.",
+  "judge": "glm"
+ },
+ "18a1ca70597a6fa686b9f3d4da314b4ba742850c": {
+  "verdict": "correct",
+  "reason": "The answer matches the reference signal word 'Danger' exactly.",
+  "judge": "glm"
+ },
+ "00b3723f9c75152235303bd8da9d0cd7c14973db": {
+  "verdict": "correct",
+  "reason": "Matches reference: yes, Category 2, IARC 2B, NTP Reasonably Anticipated, ACGIH A3, OSHA listed (X), Mexico A3; extra Prop 65 detail is consistent.",
+  "judge": "glm"
+ },
+ "79475ec830a86ab7aa99d1ffa888836ff73315fc": {
+  "verdict": "partial",
+  "reason": "Only gives transport class 6.1 (toxic), loosely consistent with the acute toxicity categories, but omits all the GHS hazard classes and categories listed in the reference.",
+  "judge": "glm"
+ },
+ "9c2a86feea82ea04b74603db405e7cca0fdc960f": {
+  "verdict": "partial",
+  "reason": "Correct yes decision and cites reproductive-harm warning, but cites 'Category: Developmental' instead of the reference's Reproductive Toxicity Category 2 / impaired fertility, so key classification detail is imprecise.",
+  "judge": "glm"
+ }
+}

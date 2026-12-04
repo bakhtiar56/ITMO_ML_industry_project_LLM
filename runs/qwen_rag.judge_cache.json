@@ -1,0 +1,574 @@
+{
+ "4891b2d487abc9f4e28323d5ad05e0c2ec145f99": {
+  "verdict": "correct",
+  "reason": "Matches reference values and indicates closed cup method",
+  "judge": "groq"
+ },
+ "348b98c2fd1c41b161f2adf0c628dc506fb2f790": {
+  "verdict": "correct",
+  "reason": "Exact match of boiling point values and units with reference answer",
+  "judge": "groq"
+ },
+ "fce0c7dcc591076646edf64e6a8e670694e27185": {
+  "verdict": "correct",
+  "reason": "Provides the correct yes answer and adds accurate supporting details without contradiction.",
+  "judge": "groq"
+ },
+ "9d289294cb066222c4ea50e431072edeaeb6615a": {
+  "verdict": "correct",
+  "reason": "Provides the exact lower and upper explosive limits (3 vol% and 16 vol%) matching the reference.",
+  "judge": "groq"
+ },
+ "91328c3317c5ab48078e0f594ba41d39d3a531da": {
+  "verdict": "correct",
+  "reason": "Assistant answer matches the reference pH value",
+  "judge": "groq"
+ },
+ "4c0ba8a2397e32927a11ff6445d8bec279964339": {
+  "verdict": "incorrect",
+  "reason": "The answer contradicts the reference by stating a face shield is required, whereas the reference says only goggles or protective eyeglasses are needed.",
+  "judge": "groq"
+ },
+ "8365428a16ebd61d6024eca1d38344fdc306659f": {
+  "verdict": "correct",
+  "reason": "Provides the same respirator recommendation and adds compatible filter detail without contradicting the reference.",
+  "judge": "groq"
+ },
+ "e07540d6483cdce556c7f3aa3533017ef2a8a475": {
+  "verdict": "correct",
+  "reason": "Matches reference: states regular glasses are insufficient and specifies tight sealing goggles and face shield.",
+  "judge": "groq"
+ },
+ "dddd5df92e67860bf99a870e09dce41296ac92d5": {
+  "verdict": "correct",
+  "reason": "Matches the yes/no answer and required respirator type; extra filter detail does not contradict the reference.",
+  "judge": "groq"
+ },
+ "bdbc24ff4b4defb7d3c483d498ba8d847ba18939": {
+  "verdict": "incorrect",
+  "reason": "Assistant gives wrong TWA value (100 ppm) instead of the correct 200 ppm, despite matching ceiling; overall answer is inaccurate.",
+  "judge": "groq"
+ },
+ "c90c4f26a14d7ba868de0cd90b6b2db2b8e9a75b": {
+  "verdict": "correct",
+  "reason": "Provides the exact TLV values matching the reference; extra 'Skin' note does not contradict the reference.",
+  "judge": "groq"
+ },
+ "af5ff4d326357ffb52c1236d9ef74b865fd8fc4d": {
+  "verdict": "correct",
+  "reason": "Matches reference exactly with correct yes/no and value",
+  "judge": "groq"
+ },
+ "e2682a14b0cda6e70f920476408ed90f6845d91c": {
+  "verdict": "correct",
+  "reason": "Includes the exact ceiling limits from the reference and adds extra (vacated) TWA info without contradicting the required values.",
+  "judge": "groq"
+ },
+ "5e0401a6b488ab4bd9d9edc690505f86ef5583ce": {
+  "verdict": "correct",
+  "reason": "Includes the correct yes/no and the exact OSHA PEL values (TWA 25 ppm, STEL 125 ppm); extra vacated info does not contradict the reference.",
+  "judge": "groq"
+ },
+ "9ef95dc97300ab353f4f3278d2398fd480eab203": {
+  "verdict": "correct",
+  "reason": "Matches reference yes/no and correctly states incompatibility",
+  "judge": "groq"
+ },
+ "fa050de7106cf4bf1d5fb0c190c187b7d05e4abb": {
+  "verdict": "correct",
+  "reason": "The assistant correctly states that hydrogen peroxide must be kept away from organic materials, matching the reference answer.",
+  "judge": "groq"
+ },
+ "549726bcf1e4e96d519c6fc76c18c9c1c3ed36fb": {
+  "verdict": "correct",
+  "reason": "Matches the reference's yes answer and correctly states incompatibility with acids.",
+  "judge": "groq"
+ },
+ "a26429e952182d9b1630143604385bab93516878": {
+  "verdict": "partial",
+  "reason": "Provides the primary decontamination step but omits medical attention and clothing removal instructions.",
+  "judge": "groq"
+ },
+ "c5f31b05f4150d3979daede3a34b357f17c36ffc": {
+  "verdict": "correct",
+  "reason": "Includes moving to fresh air, giving oxygen if breathing is difficult, avoiding mouth-to-mouth, using a pocket mask with one-way valve, and seeking immediate medical attention.",
+  "judge": "groq"
+ },
+ "a66a3fa73751d50b23bdaa579fab18553efb4a67": {
+  "verdict": "correct",
+  "reason": "Matches all key steps: move to fresh air, give artificial respiration with pocket mask, avoid mouth-to-mouth, seek immediate medical help.",
+  "judge": "groq"
+ },
+ "3e3fc9e10eff0cad41a8aef84e7d3186ff454219": {
+  "verdict": "correct",
+  "reason": "Matches reference: confirms water spray is suitable but may be ineffective.",
+  "judge": "groq"
+ },
+ "e15cae279e6d84ae36ea701aca51cd6a5ad64d61": {
+  "verdict": "correct",
+  "reason": "Matches reference yes/no and statement that CO2 is suitable",
+  "judge": "groq"
+ },
+ "ff8b30f95b58d708f651113ceca05fd35f644db2": {
+  "verdict": "correct",
+  "reason": "The answer exactly matches the reference signal word 'Danger'.",
+  "judge": "groq"
+ },
+ "cf3526ff2b47bd06b359359772bfaf0bc00f10d8": {
+  "verdict": "partial",
+  "reason": "Correctly states chloroform is a carcinogen and includes most classifications, but omits OSHA listing and adds extra detail not in reference.",
+  "judge": "groq"
+ },
+ "637c847f2499161a78c8259de6c3f3d69a6deb4c": {
+  "verdict": "incorrect",
+  "reason": "The answer only gives a single hazard class (6.1) and does not list any of the multiple hazard classes and categories detailed in the reference.",
+  "judge": "groq"
+ },
+ "9c4e20c27176eba51bdf7b5b6b80578ba221b456": {
+  "verdict": "correct",
+  "reason": "The answer correctly states that hexane is a reproductive hazard, aligning with the reference's yes answer and category, and adds no contradictory information.",
+  "judge": "groq"
+ },
+ "78677dd81d03b5c6e86bab6ffb26587ffcf2fd0d": {
+  "verdict": "correct",
+  "reason": "Matches the reference flash point value and units; closed cup method is correctly stated.",
+  "judge": "glm"
+ },
+ "20e7edcd852842fe2a9a6470f4b0e201a91c38ac": {
+  "verdict": "correct",
+  "reason": "Exact match with reference: 78 \u00b0C / 172.4 \u00b0F.",
+  "judge": "glm"
+ },
+ "292a3ab6d9a471b0214bb9b0945abbb2da530cce": {
+  "verdict": "correct",
+  "reason": "Affirms isopropanol is a liquid at room temperature, matching the reference, with accurate supporting detail (physical state, boiling point).",
+  "judge": "glm"
+ },
+ "56a92642dfe46e3d08f28013be4aba97a2161deb": {
+  "verdict": "correct",
+  "reason": "Both lower (3 vol%) and upper (16 vol%) explosive limits match the reference exactly.",
+  "judge": "glm"
+ },
+ "18bbed18e81b5835bc0915720bc03655c756e4a6": {
+  "verdict": "correct",
+  "reason": "Assistant answer matches the reference exactly: pH < 1.",
+  "judge": "glm"
+ },
+ "c97cf102203072d708f6d8add9e40af85128ac73": {
+  "verdict": "incorrect",
+  "reason": "The assistant says face protection is required, contradicting the reference's 'No' decision (goggles/eyeglasses suffice).",
+  "judge": "glm"
+ },
+ "609c5d0cd2eeeedeb9495cb89ff7e1bb7ebda30f": {
+  "verdict": "correct",
+  "reason": "Contains the key fact (NIOSH/MSHA or EN 149 approved respirator) and adds accurate extra detail (EN 371 Type AX filter) without contradiction.",
+  "judge": "glm"
+ },
+ "ddba855e5139bd97be11929e2a6f8ac41ef5fb3f": {
+  "verdict": "correct",
+  "reason": "Matches the reference: correct 'No' decision, cites tight sealing safety goggles and face protection shield as required.",
+  "judge": "glm"
+ },
+ "fbeffb9ec9ef22302540a981130743b8704a0fb7": {
+  "verdict": "correct",
+  "reason": "Affirms yes and includes all key reference facts (NIOSH/MSHA or EN 149 approved respirator, use when exposure limits exceeded or irritation/symptoms occur); the added EN 14387 Type A filter detail is correct extra information.",
+  "judge": "glm"
+ },
+ "fb3a5e97bc4d4ac90ea4b96e85b2fc40c092fad9": {
+  "verdict": "incorrect",
+  "reason": "The Ceiling of 300 ppm matches, but the assistant states a TWA of 100 ppm, which contradicts the reference TWA of 200 ppm; the other values are labeled vacated and not the OSHA PEL.",
+  "judge": "glm"
+ },
+ "0d2e1dc3f2a3fbb9f50409f32e36741de362aa0f": {
+  "verdict": "correct",
+  "reason": "Matches the reference TWA 200 ppm and STEL 250 ppm; the Skin notation is an accurate extra detail, not a contradiction.",
+  "judge": "glm"
+ },
+ "0e1c640c86be6e8cda67a6b34284a7420c621002": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, NIOSH IDLH is 300 ppm; minor wording difference (ammonia vs ammonia solution) does not change the key facts.",
+  "judge": "glm"
+ },
+ "3d3c06909afceb48a3f5ac79a58e484316a0e89e": {
+  "verdict": "correct",
+  "reason": "Contains the reference ceiling limits (50 ppm, 240 mg/m3); the vacated TWA values are extra accurate detail, not a contradiction.",
+  "judge": "glm"
+ },
+ "a6b143669db8947b3d887b9d9c1d094197454a11": {
+  "verdict": "correct",
+  "reason": "Answer confirms yes and includes the current OSHA PEL TWA 25 ppm and STEL 125 ppm; the vacated values are extra accurate detail, not contradictions.",
+  "judge": "glm"
+ },
+ "247a0c48dbbf67f3409015b6b47a3f4d92cfcd8e": {
+  "verdict": "correct",
+  "reason": "Affirms yes and correctly identifies sodium hydroxide as a strong base incompatible with sulfuric acid, matching the reference.",
+  "judge": "glm"
+ },
+ "8248ad7788846d77e1acdcde029de62e1b84f4d8": {
+  "verdict": "correct",
+  "reason": "Affirms yes and states hydrogen peroxide is incompatible with organic materials, matching the reference; organic solvents are a subset of organic materials, so no contradiction.",
+  "judge": "glm"
+ },
+ "40abd4a16b3eefe258a7a0ce52857b0871f950b2": {
+  "verdict": "correct",
+  "reason": "Assistant affirms yes and states acids are incompatible, matching the reference; no contradictions.",
+  "judge": "glm"
+ },
+ "78a269416b488408b9e82cd53b20b3c2372afeb2": {
+  "verdict": "correct",
+  "reason": "The question asks for the first step, and the answer correctly states the key action: immediate washing with plenty of water for at least 15 minutes. Omitted details (clothing removal, medical attention) are follow-up steps beyond the scope of the question.",
+  "judge": "glm"
+ },
+ "15b93e4f674286ddc7f399a37ef29f7e1066e197": {
+  "verdict": "correct",
+  "reason": "Matches the reference: move to fresh air, give oxygen if breathing is difficult, no mouth-to-mouth (use pocket mask with one-way valve or other device), and immediate medical attention required.",
+  "judge": "glm"
+ },
+ "dfb6cd1f909ff88b813ffcd9807a78198ab4c478": {
+  "verdict": "correct",
+  "reason": "Matches the reference: move to fresh air, artificial respiration if not breathing, no mouth-to-mouth, use pocket mask with one-way valve or respiratory device, and immediate medical attention required.",
+  "judge": "glm"
+ },
+ "f6e7b4ea0783a16fdf2e7f5c5108027bd751de41": {
+  "verdict": "correct",
+  "reason": "Matches the reference: water spray is suitable but may be ineffective; no contradictions.",
+  "judge": "glm"
+ },
+ "c849bf3a5a1aac561f5b7589a6abcab6eb0eb53b": {
+  "verdict": "correct",
+  "reason": "Matches the reference: affirms CO2 is suitable for acetone fires with no contradictions.",
+  "judge": "glm"
+ },
+ "18a1ca70597a6fa686b9f3d4da314b4ba742850c": {
+  "verdict": "correct",
+  "reason": "The answer matches the reference signal word 'Danger' exactly.",
+  "judge": "glm"
+ },
+ "c4a5f44b48169769f80ba7121ce45d75102a1891": {
+  "verdict": "partial",
+  "reason": "Correct yes/no and most listings (IARC 2B, NTP, ACGIH A3, Mexico A3), but omits OSHA listing and the Carcinogenicity Category 2 classification.",
+  "judge": "glm"
+ },
+ "79475ec830a86ab7aa99d1ffa888836ff73315fc": {
+  "verdict": "partial",
+  "reason": "Hazard Class 6.1 (toxic substance) is technically accurate for acrylamide in transport classification, but the answer omits all the GHS hazard classes and categories listed in the reference (acute toxicity, skin/eye irritation, sensitization, mutagenicity, carcinogenicity, reproductive toxicity, STOT-RE).",
+  "judge": "glm"
+ },
+ "08e988c34d51acdfb99fb538eaea0719f9b3412b": {
+  "verdict": "correct",
+  "reason": "Affirms hexane is a reproductive hazard with supporting SDS/Prop 65 detail; no contradiction, though it omits GHS Category 2.",
+  "judge": "glm"
+ },
+ "8482d36f175787af1f56fbf15374b1e377333a80": {
+  "verdict": "correct",
+  "reason": "Matches the reference flash point values and units and explicitly identifies the closed-cup method.",
+  "judge": "judge",
+  "judge_model": "minimaxai/minimax-m3.1-flash"
+ },
+ "0d305ba87a5e94d104e85dd6a02b84513ce680a5": {
+  "verdict": "correct",
+  "reason": "The assistant answer exactly matches the reference boiling point of 78 \u00b0C / 172.4 \u00b0F.",
+  "judge": "judge",
+  "judge_model": "minimaxai/minimax-m3.1-flash"
+ },
+ "27ee7e4ffb7d145931ae9ee9b69ed48a9cb98888": {
+  "verdict": "correct",
+  "reason": "The assistant correctly states that isopropanol is a liquid at room temperature, matching the reference answer. The added boiling point information is consistent and does not contradict it.",
+  "judge": "judge",
+  "judge_model": "minimaxai/minimax-m3.1-flash"
+ },
+ "6c9da87d61f300939958060360ffb2fdd373e4bc": {
+  "verdict": "correct",
+  "reason": "Matches the reference exactly: lower explosive limit 3 vol% and upper explosive limit 16 vol%.",
+  "judge": "judge",
+  "judge_model": "minimaxai/minimax-m3.1-flash"
+ },
+ "a48c31b8dfd8080c3f4f4341c266ebc937d5bfe6": {
+  "verdict": "correct",
+  "reason": "The assistant answer exactly matches the reference pH value of < 1.",
+  "judge": "judge",
+  "judge_model": "minimaxai/minimax-m3.1-flash"
+ },
+ "a26b35b9be643c87aa7bb137dcd7ac0865f8549d": {
+  "verdict": "incorrect",
+  "reason": "The assistant contradicts the reference: a face shield is not required; appropriate protective eyeglasses or chemical safety goggles are recommended instead.",
+  "judge": "judge",
+  "judge_model": "minimaxai/minimax-m3.1-flash"
+ },
+ "89d7d1298983bbbafa9c55cde9eb54c23289a604": {
+  "verdict": "correct",
+  "reason": "Identifies the same NIOSH/MSHA or EN 149 approved respirator as the reference and adds accurate detail (Type AX low-boiling organic vapor filter, brown, EN 371) consistent with methanol SDS guidance; no contradiction of the reference.",
+  "judge": "judge",
+  "judge_model": "minimaxai/minimax-m3.1-flash"
+ },
+ "23c6faf428c7bc88efb3bff696c5f37c496e56fc": {
+  "verdict": "correct",
+  "reason": "Matches the reference: states regular safety glasses are not enough and specifies tight sealing safety goggles plus a face protection shield.",
+  "judge": "judge",
+  "judge_model": "minimaxai/minimax-m3.1-flash"
+ },
+ "0facbe605841a550ad3bdb550263e8b0a89978dc": {
+  "verdict": "correct",
+  "reason": "States yes and gives the same required action: use a NIOSH/MSHA or EN 149 approved respirator when exposure limits are exceeded or irritation/symptoms occur. The added Type A (brown) organic vapors filter per EN 14387 is correct extra detail; only the OSHA 29 CFR 1910.134 citation is omitted, which is a minor omission.",
+  "judge": "judge",
+  "judge_model": "minimaxai/minimax-m3.1-flash"
+ },
+ "a4dd401a06ff8b7727e55e7ea09b34fcdbcf97aa": {
+  "verdict": "incorrect",
+  "reason": "Only the 300 ppm ceiling matches; the OSHA TWA is misstated as 100 ppm (a NIOSH REL) instead of the reference's 200 ppm, and the added STEL values are not OSHA PELs.",
+  "judge": "judge",
+  "judge_model": "minimaxai/minimax-m3.1-flash"
+ },
+ "701f221ed34331e468717e6474e3996376f6dac7": {
+  "verdict": "correct",
+  "reason": "Includes both key facts (TWA 200 ppm, STEL 250 ppm); the additional 'Skin' notation is correct extra detail and does not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "minimaxai/minimax-m3.1-flash"
+ },
+ "0a87268ace5efdabdce4b784602e56337340530d": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, the NIOSH IDLH value for ammonia is 300 ppm.",
+  "judge": "judge",
+  "judge_model": "minimaxai/minimax-m3.1-flash"
+ },
+ "51e6e744b86cf41d5e44c0272fccb24d5d9979a1": {
+  "verdict": "correct",
+  "reason": "Includes the reference ceiling limits (50 ppm and 240 mg/m3); the additional vacated TWA values are accurate historical detail and do not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "minimaxai/minimax-m3.1-flash"
+ },
+ "b3b5cb3953a2eb2942cbeeae2a24d3827962294c": {
+  "verdict": "correct",
+  "reason": "States yes and gives the correct current OSHA PEL (TWA 25 ppm, STEL 125 ppm). The additional values are explicitly labeled as vacated historical limits, so they do not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "minimaxai/minimax-m3.1-flash"
+ },
+ "57ed9b0d1855184d15922be4b08f541ca1f1348c": {
+  "verdict": "correct",
+  "reason": "The assistant agrees that sulfuric acid should be kept away from sodium hydroxide and correctly identifies sodium hydroxide as a strong base.",
+  "judge": "judge",
+  "judge_model": "minimaxai/minimax-m3.1-flash"
+ },
+ "89e8641c08b996c7d6e9a499e05cbd61f06bc6b1": {
+  "verdict": "correct",
+  "reason": "The assistant agrees that hydrogen peroxide must be kept away from organic materials, matching the reference answer.",
+  "judge": "judge",
+  "judge_model": "minimaxai/minimax-m3.1-flash"
+ },
+ "0bca25d92a8e08c602be4f77165a3f46577ff944": {
+  "verdict": "correct",
+  "reason": "Matches the reference: ammonium hydroxide should be stored away from acids because they are incompatible.",
+  "judge": "judge",
+  "judge_model": "minimaxai/minimax-m3.1-flash"
+ },
+ "b99c678351c19f9d7e652b0fab6e527b20b3f46a": {
+  "verdict": "partial",
+  "reason": "Correctly states the first step\u2014immediate washing with plenty of water for at least 15 minutes\u2014but omits the other required actions: removing and washing contaminated clothing and gloves (including the inside) and seeking immediate medical attention.",
+  "judge": "judge",
+  "judge_model": "minimaxai/minimax-m3.1-flash"
+ },
+ "94f93913c3f0d8b27b7bd5cb63fbfe99504404a1": {
+  "verdict": "correct",
+  "reason": "Matches the reference: fresh air, oxygen if breathing is difficult, no mouth-to-mouth, artificial respiration with a pocket mask/one-way valve or respiratory device, and immediate medical attention.",
+  "judge": "judge",
+  "judge_model": "minimaxai/minimax-m3.1-flash"
+ },
+ "f644d206b31bd99a37acc71ca36c13aafd39259d": {
+  "verdict": "correct",
+  "reason": "Matches the reference: move to fresh air, artificial respiration if not breathing, no mouth-to-mouth, use a pocket mask with one-way valve or other respiratory device, and immediate medical attention.",
+  "judge": "judge",
+  "judge_model": "minimaxai/minimax-m3.1-flash"
+ },
+ "a4a3a521df747df229223553d166b4bb92d1e6a0": {
+  "verdict": "correct",
+  "reason": "States that water spray is a listed suitable extinguishing medium (i.e., yes, as spray) and includes the SDS warning that water may be ineffective; omitting the other listed media is not essential to the question.",
+  "judge": "judge",
+  "judge_model": "minimaxai/minimax-m3.1-flash"
+ },
+ "da026a03706df0c9077469b2ba7d01bee0cfa44a": {
+  "verdict": "correct",
+  "reason": "The assistant agrees that carbon dioxide is suitable for extinguishing acetone fires, matching the reference answer.",
+  "judge": "judge",
+  "judge_model": "minimaxai/minimax-m3.1-flash"
+ },
+ "57386a81f9bd80bdb469b3d6b97f4dc7d9dc3919": {
+  "verdict": "correct",
+  "reason": "The assistant answer exactly matches the reference signal word, 'Danger'.",
+  "judge": "judge",
+  "judge_model": "minimaxai/minimax-m3.1-flash"
+ },
+ "64d0261bbc914b5c394514039e4b5638ed43a94b": {
+  "verdict": "partial",
+  "reason": "Correctly answers yes and matches the IARC 2B, NTP, ACGIH A3, and Mexico A3 listings, but omits the reference's OSHA listing and Carcinogenicity Category 2 designation; the added Prop 65 detail is correct.",
+  "judge": "judge",
+  "judge_model": "minimaxai/minimax-m3.1-flash"
+ },
+ "19d60a35a474f572f0fb6ed92eaa2b6c9cd0b789": {
+  "verdict": "incorrect",
+  "reason": "The answer gives only a single legacy 'Hazard Class 6.1' label and omits the main facts: the listed GHS hazard categories (acute oral toxicity 3, dermal 4, inhalation 4, skin irritation 2, eye irritation 2, skin sensitization 1, mutagenicity 1B, carcinogenicity 1B, reproductive toxicity 2, repeated-exposure STOT 1).",
+  "judge": "judge",
+  "judge_model": "minimaxai/minimax-m3.1-flash"
+ },
+ "e16b85404527c74ddb240c81dc488caa077a2965": {
+  "verdict": "partial",
+  "reason": "Correctly answers yes and cites a reproductive harm warning, but omits the reference's specific Reproductive Toxicity Category 2 classification and the possible risk of impaired fertility.",
+  "judge": "judge",
+  "judge_model": "minimaxai/minimax-m3.1-flash"
+ },
+ "1b0e3b5afb1afadc62c1bc086d7a8e3a108342af": {
+  "verdict": "correct",
+  "reason": "Matches the reference values and units (-20 \u00b0C / -4 \u00b0F) and specifies closed cup; extra method detail is consistent.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "9fbcd33dba25958c231444a23906c47737d8634f": {
+  "verdict": "correct",
+  "reason": "Assistant matches the reference boiling point exactly: 78 \u00b0C / 172.4 \u00b0F.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "af30f71397dc8f3b8aea1b506949a6d11ccef384": {
+  "verdict": "correct",
+  "reason": "Matches the reference yes/no and key fact; extra boiling-point detail is consistent and non-contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "8fef86f9ea6c8ac6d93b4c2abbbef1b92a8f8e8c": {
+  "verdict": "correct",
+  "reason": "Matches the reference exactly: lower 3 vol%, upper 16 vol%.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "69d3c4928f451824e01b22ee534c1fb4e3d61901": {
+  "verdict": "correct",
+  "reason": "Assistant answer exactly matches the reference: pH < 1.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "407204f8b7ea09ab0b854d0919a0e1ae0d7c17e9": {
+  "verdict": "incorrect",
+  "reason": "Assistant says yes/face protection is required, contradicting the reference that a face shield is not needed and eyeglasses/goggles are appropriate.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "34fb8f8f985a3517c1352f940b6112ecdfba6a0d": {
+  "verdict": "partial",
+  "reason": "Includes the NIOSH/MSHA or EN 149 approved respirator fact and adds plausible filter detail, but omits the reference condition that it is needed if exposure limits are exceeded or irritation/symptoms occur.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "dcb591adf3ea79d8bc1b02c55243046917d878c9": {
+  "verdict": "correct",
+  "reason": "Matches the reference: says no, regular safety glasses are insufficient, and cites tight sealing safety goggles and a face protection shield. No contradiction; omission of the alternative 'appropriate protective eyeglasses or chemical safety goggles' does not change the key safety requirement.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "b42e6a0704c99aeeb479e514465c7965aae7821b": {
+  "verdict": "correct",
+  "reason": "Matches the reference's yes decision, approved respirator types, and trigger conditions (exposure limits exceeded or irritation/symptoms); adds compatible EN14387 Type A filter detail and omits only the OSHA citation, with no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "cbf094a6c4e3c0573745ceed052cdcf0e2081dde": {
+  "verdict": "partial",
+  "reason": "Includes Ceiling 300 ppm but omits the key TWA 200 ppm; instead lists vacated 100 ppm/375 mg/m3 and 150 ppm/560 mg/m3 and labels everything Vacated, misstating the current OSHA PEL (not dangerously, but incomplete/imprecise).",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "8ce22314c0106aecc14efa83d4bb455074bbc1ed": {
+  "verdict": "correct",
+  "reason": "Includes both reference values and units; 'Skin' is extra non-contradictory detail.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "f197ee5e4fa243208f79720f4ed50eb003a113da": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, NIOSH IDLH is 300 ppm; minor wording difference (ammonia vs ammonia solution) does not contradict.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "1c9e9d4a14e0fc4d0b936c5551cbad899bf952d5": {
+  "verdict": "correct",
+  "reason": "Includes both reference ceiling values (50 ppm and 240 mg/m3); extra vacated TWA details are labeled as vacated and do not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "09a0cec0eb057807cf28990111cd2059dee0e5aa": {
+  "verdict": "correct",
+  "reason": "Includes the reference's yes decision and the current OSHA PEL values (TWA 25 ppm; STEL 125 ppm); extra vacated values are explicitly labeled vacated and do not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "b4e3c32dc6317ab6409bb66892984be3a0d01a11": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, sulfuric acid is incompatible with/should be kept away from strong bases, and correctly identifies sodium hydroxide as one.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "627c2b5c527fd359ec92e51ea7872fa939a1cf87": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, hydrogen peroxide is incompatible with organic materials and should be kept away from them.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "1c097f28819a216e2bc61a96ce7c709e7f5ff8ea": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, store away from acids because they are incompatible; no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "9b31d138cf48221a7a2002e589faa39c675f1319": {
+  "verdict": "partial",
+  "reason": "Includes immediate flushing with plenty of water for at least 15 minutes, but omits removing/washing contaminated clothing and gloves and the need for immediate medical attention.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "d57d4524d5cf10b01de3d06d7c3fb6d4e7011139": {
+  "verdict": "correct",
+  "reason": "Contains all key facts: fresh air, oxygen if breathing difficult, no mouth-to-mouth, pocket mask with one-way valve/respiratory device, immediate medical attention. The added 'if victim ingested or inhaled' qualifier does not contradict the reference for an inhalation exposure.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "b3ea09991c34ffdea432a926bdcfa6e6dbc12a4c": {
+  "verdict": "correct",
+  "reason": "Includes fresh air, artificial respiration if not breathing, no mouth-to-mouth, pocket mask/one-way valve or respiratory device, and immediate medical attention; added qualifier still covers inhaled chloroform and does not contradict.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "ce3f84f6bbf90a1901a9a1e494f70e6cf7c0960f": {
+  "verdict": "correct",
+  "reason": "Assistant conveys the key decision (water spray is a listed suitable medium) and the caveat that water may be ineffective; it omits only the explicit 'yes' wording and the other listed media, which are not contradictory or essential.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "24ef5dc96233f0f0faddfa030a14ea1a968edd41": {
+  "verdict": "correct",
+  "reason": "Matches the reference: CO2 is suitable for acetone fires; no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "0ac7d3be9721c4188126e175acc24bbf932954c3": {
+  "verdict": "correct",
+  "reason": "Assistant gives the same signal word, Danger, matching the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "004a0dfde37048cc86774b3b5c22e5a811f88787": {
+  "verdict": "partial",
+  "reason": "Correct yes/no and most listings (IARC 2B, NTP, ACGIH A3, Mexico A3), but omits Carcinogenicity Category 2 and OSHA listed; adds Prop 65 detail.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "2d0c4568ae853506bf0eba6d102b41aa9ddc26e1": {
+  "verdict": "incorrect",
+  "reason": "Assistant gives only transport Hazard Class 6.1 and omits all GHS hazard classes/categories listed in the reference (acute toxicity, skin/eye irritation, sensitization, mutagenicity, carcinogenicity, reproductive toxicity, STOT repeated exposure).",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "c4ccbd024c1b05fb8b5a7ae9fd5af809cc025f0b": {
+  "verdict": "partial",
+  "reason": "Correctly answers yes and supports reproductive-hazard classification, but omits the reference's key facts: Reproductive Toxicity Category 2 and possible risk of impaired fertility. It adds Prop 65/developmental detail without contradicting the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ }
+}
