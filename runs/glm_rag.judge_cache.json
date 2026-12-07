@@ -154,5 +154,11 @@
   "reason": "Correct yes/no and reproductive-harm indication, but omits the key GHS fact (Reproductive Toxicity Category 2) and the impaired-fertility effect; Prop 65 'Developmental' detail is imprecise and not equivalent.",
   "judge": "judge",
   "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "64e955f5df5b8eb86e95b8256ab0f48c58f892dd": {
+  "verdict": "partial",
+  "reason": "Includes the SDS quote and that a face shield is not specifically named, but omits the reference's yes/required face-protection decision and the Section 8 eyeglasses/goggles detail. No contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
  }
 }

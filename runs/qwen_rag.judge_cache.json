@@ -570,5 +570,29 @@
   "reason": "Correctly answers yes and supports reproductive-hazard classification, but omits the reference's key facts: Reproductive Toxicity Category 2 and possible risk of impaired fertility. It adds Prop 65/developmental detail without contradicting the reference.",
   "judge": "judge",
   "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "a2973dfab0c95f68914ee48f23b1a9de70c9200a": {
+  "verdict": "correct",
+  "reason": "States yes and that isopropanol is a liquid at room temperature; extra boiling-point/physical-state detail is consistent and non-contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "1ea00a892832b3bedfd1122e7f64034c2309e793": {
+  "verdict": "correct",
+  "reason": "Assistant answer matches the reference exactly: pH is less than 1.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "2e6f5e14a2eb86585ae0e6f4d3c9161f4764ded4": {
+  "verdict": "partial",
+  "reason": "Correctly states yes/face protection is required, but omits the key nuance that the SDS does not specifically name a face shield and Section 8 specifies eyeglasses or chemical safety goggles.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "406e3c9fac43dcd506b2a7c1ae6fa8a9a51f90df": {
+  "verdict": "partial",
+  "reason": "Includes the key NIOSH/MSHA or EN 149 approved respirator fact and adds plausible AX/EN371 filter detail, but omits the OSHA 29 CFR 1910.134/EN 149 framework and the trigger condition (use only if exposure limits are exceeded or irritation/symptoms occur).",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
  }
 }

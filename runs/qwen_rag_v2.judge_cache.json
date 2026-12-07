@@ -226,5 +226,11 @@
   "reason": "Correctly answers yes and cites reproductive harm (Prop 65 male reproductive/developmental), but omits the reference's key classification detail: Reproductive Toxicity Category 2 and possible risk of impaired fertility. No contradiction.",
   "judge": "judge",
   "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "f2fc0e8157640e6d28f84a9e6becf80d3fb96d39": {
+  "verdict": "partial",
+  "reason": "Correctly says yes and quotes the SDS face-protection requirement, but omits that Section 8 specifies protective eyeglasses/chemical safety goggles and that a face shield is not named specifically.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
  }
 }

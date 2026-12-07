@@ -172,5 +172,11 @@
   "reason": "Correctly answers yes and identifies reproductive harm/male reproductive effects, but omits the key GHS classification Reproductive Toxicity Category 2 and the impaired fertility wording; no contradiction.",
   "judge": "judge",
   "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "88f48fdd5cf0e521322f85ffdcd65b7b000dfe43": {
+  "verdict": "partial",
+  "reason": "Assistant correctly quotes Section 7 face-protection requirement and notes no specific face shield is named, with no contradiction. But it omits the explicit yes/no decision, the Section 2 reference, and Section 8's specification of protective eyeglasses or chemical safety goggles.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
  }
 }

@@ -358,5 +358,11 @@
   "reason": "Correctly answers yes and identifies reproductive harm/male reproductive effects, but omits the key Category 2 classification and the specific 'possible risk of impaired fertility' wording; no contradiction.",
   "judge": "judge",
   "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "f3e77b057925731c58ecaffd5bc2582f35509896": {
+  "verdict": "partial",
+  "reason": "Correctly answers yes and quotes the SDS face-protection requirement, but omits the key nuance that Section 8 specifies protective eyeglasses or chemical safety goggles and that a face shield is not named specifically.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
  }
 }

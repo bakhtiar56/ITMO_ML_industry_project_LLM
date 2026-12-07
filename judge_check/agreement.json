@@ -1,0 +1,33 @@
+{
+  "n_items": 30,
+  "human_vs_human": {
+    "n": 30,
+    "agreement": 1.0,
+    "kappa": 1.0
+  },
+  "judge_vs_humans": {
+    "n": 30,
+    "basis": "items where both humans agree",
+    "exact_3class": 0.8,
+    "kappa_3class": 0.549,
+    "correct_vs_not": 0.8,
+    "acceptable_vs_incorrect": 0.967,
+    "judge_more_lenient": 0,
+    "judge_stricter": 6
+  },
+  "confusion_judge_by_human": {
+    "judge=correct / human=correct": 19,
+    "judge=incorrect / human=correct": 1,
+    "judge=incorrect / human=incorrect": 3,
+    "judge=partial / human=correct": 5,
+    "judge=partial / human=partial": 2
+  },
+  "agreement_by_run": {
+    "glm_rag": "5/5",
+    "glm_rag_v2": "5/5",
+    "groq_rag": "2/5",
+    "groq_rag_v2": "3/5",
+    "qwen_rag": "4/5",
+    "qwen_rag_v2": "5/5"
+  }
+}

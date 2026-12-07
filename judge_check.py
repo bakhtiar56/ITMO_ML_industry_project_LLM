@@ -60,7 +60,7 @@ def cmd_sample(a):
     if not per_run:
         sys.exit("Nothing to sample.")
     quota = max(1, a.n // len(per_run))
-    picked = []
+    picked, used_ids = [], set()   # used_ids: avoid grading the same question twice (from different runs)
     for p, cands in per_run.items():
         # balance verdicts inside each run: take from the rarest verdict first (partial/incorrect are rare)
         by_v = defaultdict(list)
@@ -70,13 +70,20 @@ def cmd_sample(a):
             rng.shuffle(v)
         take = []
         while len(take) < quota and any(by_v.values()):
-            for v in sorted(by_v, key=lambda k: len(by_v[k])):
-                if by_v[v] and len(take) < quota:
-                    take.append(by_v[v].pop())
+            # rarest verdict first, but never repeat a question while an unused one exists in any verdict
+            order = sorted(by_v, key=lambda k: len(by_v[k]))
+            fresh_v = [v for v in order if any(c["id"] not in used_ids for c in by_v[v])]
+            v = fresh_v[0] if fresh_v else next(v for v in order if by_v[v])
+            pool = [c for c in by_v[v] if c["id"] not in used_ids] or by_v[v]
+            c = pool[-1]
+            by_v[v].remove(c)
+            take.append(c)
+            used_ids.add(c["id"])
         picked += take
     # make sure PPE (where judges disagreed earlier) is represented
     if not any(c["category"] == "ppe" for c in picked):
-        extra = [c for cands in per_run.values() for c in cands if c["category"] == "ppe"]
+        extra = [c for cands in per_run.values() for c in cands
+                 if c["category"] == "ppe" and c["id"] not in used_ids]
         if extra:
             picked[-1] = rng.choice(extra)
     rng.shuffle(picked)
@@ -99,6 +106,7 @@ def cmd_sample(a):
     print(f"Sampled {len(picked)} items from {len(per_run)} runs -> {sheet}")
     print("  judge verdicts in sample:", dict(Counter(c["judge"] for c in picked)))
     print("  categories:", dict(Counter(c["category"] for c in picked)))
+    print(f"  distinct questions: {len({c['id'] for c in picked})} of {len(picked)}")
     print(f"Grade {sheet} (columns human_1, human_2) WITHOUT opening {key}.")
 
 
@@ -117,13 +125,24 @@ def norm(v):
     v = (v or "").strip().lower()
     return {"c": "correct", "p": "partial", "i": "incorrect"}.get(v, v)
 
+def read_sheet(path):
+    """Read a CSV that Excel may have re-saved as cp1252 and/or with ';' separators."""
+    raw = open(path, "rb").read()
+    for enc in ("utf-8-sig", "cp1251", "cp1252"):
+        try:
+            text = raw.decode(enc)
+            break
+        except UnicodeDecodeError:
+            continue
+    first = text.splitlines()[0]
+    sep = ";" if first.count(";") > first.count(",") else ","
+    return list(csv.DictReader(text.splitlines(), delimiter=sep))
+
 
 def cmd_agree(a):
     sheet, key = OUT / "sheet.csv", OUT / "judge_key.csv"
-    with open(sheet, encoding="utf-8-sig") as f:
-        rows = {r["item"]: r for r in csv.DictReader(f, delimiter=a.sep)}
-    with open(key, encoding="utf-8-sig") as f:
-        keys = {r["item"]: r for r in csv.DictReader(f, delimiter=a.sep)}
+    rows = {r["item"]: r for r in read_sheet(sheet)}
+    keys = {r["item"]: r for r in read_sheet(key)}
 
     items, bad = [], []
     for i, r in rows.items():

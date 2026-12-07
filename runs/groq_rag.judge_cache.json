@@ -457,5 +457,29 @@
   "reason": "Correctly answers yes, but omits the Category 2 classification and possible impaired fertility detail.",
   "judge": "judge",
   "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "de91536553eda887014b300884a788c31dc7e3e3": {
+  "verdict": "correct",
+  "reason": "Matches the reference exactly: yes, isopropanol is a liquid at room temperature.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "ea97a7b6f9c395df69f4e7edd0988fe29e169d94": {
+  "verdict": "correct",
+  "reason": "States the pH is less than 1, matching the reference; no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "aab31a44716815468903797c25f3c9ae9eac8e2a": {
+  "verdict": "partial",
+  "reason": "Captures the yes/face-protection requirement but omits the key nuance that the SDS does not specifically name a face shield and Section 8 specifies protective eyeglasses or chemical safety goggles.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "03c876a0f79b7c5670c6afd3a9c114d6f6946f09": {
+  "verdict": "partial",
+  "reason": "Assistant names the NIOSH/MSHA or EN 149 approved respirator, but omits the condition that it is needed when exposure limits are exceeded or irritation/symptoms occur, and omits the OSHA 29 CFR 1910.134 / EN 149 regulatory context. No contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
  }
 }

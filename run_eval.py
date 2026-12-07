@@ -10,6 +10,13 @@ Two steps, so each can run on whichever network reaches the model:
 Baselines (--mode):
   rag         BM25 over chunks.jsonl, top-k chunks in the prompt, model must cite chunk ids
   closed_book no retrieval; shows what the model "knows" and whether it refuses
+  agent       Version B: tool-using agent (agent.py, sds_tools.py): resolve_chemical + search_sds,
+              at most --max-tool-calls tool calls, prompt prompts/agent_v1.txt
+
+One command for baseline + Version A + Version B on the same golden set, then scoring:
+  python run_eval.py suite --providers groq --judge judge
+  python run_eval.py suite --providers groq glm --golden golden/heldout.jsonl --judge judge
+  python run_eval.py suite --providers qwen --no-think --judge judge          # on the uni VPN
 
 Providers (--provider):
   groq   openai/gpt-oss-120b   env GROQ_API_KEY            (normal internet)
@@ -34,6 +41,7 @@ Examples (run from the project root):
   python run_eval.py generate --provider groq --mode closed_book
   python run_eval.py score runs/groq_rag.jsonl runs/qwen_rag.jsonl runs/groq_closed_book.jsonl
   python run_eval.py score runs/qwen_rag.jsonl runs/groq_rag.jsonl --judge glm   # judge off-VPN
+  python run_eval.py generate --provider groq --mode agent                     # -> runs/groq_agent.jsonl
 
 Needs: pip install requests
 """
@@ -389,13 +397,23 @@ def cmd_generate(a):
         golden = golden[: a.limit]
     chunks = load_chunks(a.chunks)
     bm25 = BM25(chunks) if a.mode == "rag" else None
+    tools = None
+    if a.mode == "agent":
+        from sds_tools import SDSTools
+        from agent import run_agent
+        tools = SDSTools(sources=a.sources, chunks=a.chunks, max_chars=a.max_chars)
+        a.prompt = a.prompt or DEFAULT_AGENT_PROMPT
 
     system_rag, prompt_version = SYSTEM_RAG, PROMPT_VERSION
     if a.prompt:
         system_rag = Path(a.prompt).read_text(encoding="utf-8").strip()
         prompt_version = Path(a.prompt).stem
+    if a.mode == "agent" and "{TOOLS}" not in system_rag:
+        sys.exit(f"{a.prompt} is not an agent prompt (no {{TOOLS}} placeholder).")
     thinking = "on" if a.think else ("off" if a.no_think else "default")
     default_out = f"runs/{a.provider}_{prompt_version}" if a.prompt else f"runs/{a.provider}_{a.mode}"
+    if a.mode == "agent" and a.prompt == DEFAULT_AGENT_PROMPT:
+        default_out = f"runs/{a.provider}_agent"
     default_out += "_think.jsonl" if a.think else ".jsonl"
     out = Path(a.out or default_out)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -436,7 +454,31 @@ def cmd_generate(a):
                "gold_citation": g["gold_citation"], "provider": a.provider,
                "model": PROVIDERS[a.provider]["model"], "mode": a.mode, "prompt_version": prompt_version, "thinking": thinking, "temperature": a.temperature,
                "top_k": a.k if a.mode == "rag" else 0,
+               "max_tool_calls": a.max_tool_calls if a.mode == "agent" else None,
                "ts": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        if a.mode == "agent":
+            try:
+                res = run_agent(g["question"], tools,
+                                lambda m: chat(a.provider, m, temperature=a.temperature, max_tokens=max_tokens,
+                                               extra=extra, timeout=timeout),
+                                system_rag, max_tool_calls=a.max_tool_calls)
+                rec.update(res, reasoning_chars=len(res["reasoning"]), error=None)
+            except Exception as e:
+                rec.update(error=str(e))
+                if isinstance(e, QuotaExhausted) or "Set " in str(e) or "network error" in str(e):
+                    print(f"  stopping: {e}")
+                    results[g["id"]] = rec
+                    break
+            results[g["id"]] = rec
+            flag = "ERR" if rec.get("error") else ("REFUSED" if rec.get("refused") else "ok")
+            tc = f"{rec.get('n_tool_calls', 0)} tools" if not rec.get("error") else rec["error"][:40]
+            print(f"  [{i}/{len(todo)}] id {g['id']:>2} {flag:7} {rec.get('latency_s', 0):5.1f}s {tc:9} {g['question'][:55]}")
+            with open(out, "w", encoding="utf-8") as f:
+                for k in sorted(results):
+                    f.write(json.dumps(results[k], ensure_ascii=False) + "\n")
+            if a.sleep:
+                time.sleep(a.sleep)
+            continue
         if a.mode == "rag":
             hits = bm25.search(g["question"], a.k)
             rec["retrieved"] = [{"id": c["id"], "doc": c["doc"], "section": c["section"],
@@ -529,8 +571,63 @@ def judge(provider, r, cache, cache_path=None):
     return result
 
 
+GOLD_FILES = ("golden/fixed.jsonl", "golden/heldout.jsonl")
+GOLD_FIELDS = ("gold_answer", "gold_citation", "category", "answerable")
+
+
+def current_gold():
+    """Latest gold labels by id. Run files keep a copy of the gold from generation time,
+    so without this a gold fix made later would never reach the scores."""
+    gold = {}
+    for f in GOLD_FILES:
+        if Path(f).exists():
+            for l in open(f, encoding="utf-8"):
+                if l.strip():
+                    g = json.loads(l)
+                    gold.setdefault(g["id"], g)
+    return gold
+
+
+def refresh_gold(rows, path):
+    gold, changed = current_gold(), []
+    for r in rows:
+        g = gold.get(r["id"])
+        if not g:
+            continue
+        if g["question"].strip() != r["question"].strip():
+            print(f"  [warn] {Path(path).name} id {r['id']}: question differs from golden file; gold not refreshed")
+            continue
+        if any(r.get(k) != g.get(k) for k in GOLD_FIELDS):
+            changed.append(r["id"])
+            for k in GOLD_FIELDS:
+                r[k] = g.get(k)
+    if changed:
+        print(f"  {Path(path).name}: gold refreshed from golden files for ids {changed}")
+
+
+def output_valid(r):
+    """Block 1: does the output satisfy the contract used by downstream code?
+    JSON parsed; refused is a bool; answer is a non-empty string; citations is a list of strings;
+    an answer (not a refusal) cites at least one chunk; every citation is a chunk the model was shown."""
+    if not r.get("parse_ok", True):
+        return False
+    cites = r.get("citations")
+    if not isinstance(r.get("refused"), bool) or not isinstance(r.get("answer"), str) or not r["answer"].strip():
+        return False
+    if not isinstance(cites, list) or not all(isinstance(c, str) for c in cites):
+        return False
+    if r.get("mode") in ("rag", "agent"):
+        if not r["refused"] and not cites:
+            return False
+        shown = {x["id"] for x in r.get("retrieved") or []}
+        if any(c not in shown for c in cites):
+            return False
+    return True
+
+
 def score_file(path, judge_provider=None):
     rows = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
+    refresh_gold(rows, path)
     judging = bool(judge_provider)
     cache_path = Path(path).with_suffix(".judge_cache.json")
     cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
@@ -541,6 +638,11 @@ def score_file(path, judge_provider=None):
             per.append(s); continue
         s["refused"] = r["refused"]
         s["parse_ok"] = r.get("parse_ok", True)
+        s["schema_ok"] = output_valid(r)
+        s["retrieved_n"] = len(r.get("retrieved") or [])
+        if r.get("mode") == "agent":
+            s["tool_calls"] = r.get("n_tool_calls")
+            s["llm_calls"] = r.get("n_llm_calls")
         s["refusal_correct"] = r["refused"] == (not r["answerable"])
         gc = r.get("gold_citation")
         if gc and r.get("retrieved"):
@@ -552,7 +654,7 @@ def score_file(path, judge_provider=None):
                     s["rr_section"] = 1 / ranks[0] if ranks else 0.0
         if gc and r["answerable"] and not r["refused"]:
             cites = r.get("citations") or []
-            if r["mode"] == "rag":
+            if r["mode"] in ("rag", "agent"):
                 s["cite_section_ok"] = any(cite_matches(c, gc, "section") for c in cites)
                 valid = {x["id"] for x in r.get("retrieved", [])}
                 s["cite_hallucinated"] = any(c not in valid for c in cites)
@@ -600,6 +702,7 @@ def summarize(per):
     m = {
         "n": len(per), "errors": len(per) - len(ok),
         "parse_ok": mean(s["parse_ok"] for s in ok),
+        "schema_valid": mean(s.get("schema_ok") for s in ok),
         "refusal_acc": mean(s["refusal_correct"] for s in ok),
         "unanswerable_refused": mean(s["refused"] for s in una),       # refusal recall
         "answerable_false_refusal": mean(s["refused"] for s in ans),   # over-refusal
@@ -616,6 +719,9 @@ def summarize(per):
         "tokens_mean": mean(s.get("tokens") for s in ok),
         "completion_tokens_mean": mean(s.get("completion_tokens") for s in ok),
         "truncated_by_max_tokens": mean(s.get("finish_length") for s in ok),
+        "retrieved_chunks_mean": mean(s.get("retrieved_n") for s in ok),
+        "tool_calls_mean": mean(s.get("tool_calls") for s in ok),
+        "llm_calls_mean": mean(s.get("llm_calls") for s in ok),
     }
     verdicts = [s.get("judge") for s in ans if s.get("judge")]
     if verdicts:
@@ -685,13 +791,56 @@ def cmd_score(a):
 
 
 # ------------------------------------------------------------------ cli
-def main():
+DEFAULT_AGENT_PROMPT = "prompts/agent_v1.txt"
+SUITE_VERSIONS = {                       # name -> (generate args, run-file stem)
+    "baseline": ([], "rag"),
+    "A": (["--prompt", "prompts/rag_v2.txt"], "rag_v2"),
+    "B": (["--mode", "agent"], "agent"),
+}
+
+
+def cmd_suite(a, ap):
+    stem = Path(a.golden).stem
+    suffix = "" if Path(a.golden).resolve() == Path(DEFAULT_GOLDEN).resolve() else f"_{stem}"
+    paths = []
+    for p in a.providers:
+        for v in a.versions:
+            extra, run_stem = SUITE_VERSIONS[v]
+            out = f"runs/{p}_{run_stem}{suffix}.jsonl"
+            paths.append(out)
+            if a.skip_generate:
+                continue
+            argv = ["generate", "--provider", p, "--golden", a.golden, "--out", out, *extra]
+            if a.no_think and p == "qwen":
+                argv.append("--no-think")
+            if a.limit:
+                argv += ["--limit", str(a.limit)]
+            print(f"\n##### {p} / version {v} -> {out}")
+            g = ap.parse_args(argv)
+            for label, path in (("golden", g.golden), ("chunks", g.chunks)):
+                if not Path(path).exists():
+                    sys.exit(f"{label} file not found: {path}")
+            cmd_generate(g)
+    n_gold = len(load_golden(a.golden, DEFAULT_CHUNKS, force=True))
+    for pth in paths:
+        if Path(pth).exists():
+            rows = [json.loads(l) for l in open(pth, encoding="utf-8") if l.strip()]
+            bad = sum(1 for r in rows if r.get("error"))
+            if len(rows) < (a.limit or n_gold) or bad:
+                print(f"  WARNING {pth}: {len(rows)}/{a.limit or n_gold} records, {bad} errors -> re-run suite to resume")
+    s = ap.parse_args(["score", *[x for x in paths if Path(x).exists()],
+                       "--metrics-out", a.metrics_out or f"runs/metrics_suite{suffix}.json"]
+                      + (["--judge", a.judge] if a.judge else []))
+    cmd_score(s)
+
+
+def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     g = sub.add_parser("generate")
     g.add_argument("--provider", choices=PROVIDERS, required=True)
-    g.add_argument("--mode", choices=["rag", "closed_book"], default="rag")
+    g.add_argument("--mode", choices=["rag", "closed_book", "agent"], default="rag")
     g.add_argument("--golden", default=DEFAULT_GOLDEN)
     g.add_argument("--chunks", default=DEFAULT_CHUNKS)
     g.add_argument("--out", default=None, help="default runs/<provider>_<mode>.jsonl")
@@ -711,13 +860,27 @@ def main():
     g.add_argument("--max-tokens", type=int, default=0, help="completion budget (default 8192 with --think)")
     g.add_argument("--overwrite", action="store_true", help="ignore existing results")
     g.add_argument("--force", action="store_true", help="run even if golden set has errors")
+    g.add_argument("--sources", default="data/sources.csv", help="agent: table for resolve_chemical")
+    g.add_argument("--max-tool-calls", type=int, default=6, help="agent: tool-call budget per question")
 
     s = sub.add_parser("score")
     s.add_argument("runs", nargs="+")
     s.add_argument("--judge", choices=PROVIDERS, default=None)
     s.add_argument("--metrics-out", default="runs/metrics.json")
 
-    a = ap.parse_args()
+    u = sub.add_parser("suite", help="baseline + Version A + Version B on one golden set, then score")
+    u.add_argument("--providers", nargs="+", choices=[p for p in PROVIDERS if p != "judge"], required=True)
+    u.add_argument("--golden", default=DEFAULT_GOLDEN)
+    u.add_argument("--versions", nargs="+", choices=list(SUITE_VERSIONS), default=list(SUITE_VERSIONS))
+    u.add_argument("--judge", choices=PROVIDERS, default=None)
+    u.add_argument("--no-think", action="store_true", help="passed to generate (use for qwen)")
+    u.add_argument("--limit", type=int, default=0)
+    u.add_argument("--skip-generate", action="store_true", help="only score existing run files")
+    u.add_argument("--metrics-out", default=None, help="default runs/metrics_suite<_goldenstem>.json")
+
+    a = ap.parse_args(argv)
+    if a.cmd == "suite":
+        return cmd_suite(a, ap)
     if a.cmd == "generate":
         for label, path in (("golden", a.golden), ("chunks", a.chunks)):
             if not Path(path).exists():
@@ -728,4 +891,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main()
