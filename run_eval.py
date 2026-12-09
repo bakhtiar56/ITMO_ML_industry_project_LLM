@@ -443,7 +443,7 @@ def cmd_generate(a):
     elif a.provider == "groq" and a.think:
         extra["reasoning_effort"] = "high"
     max_tokens = a.max_tokens or (8192 if a.think else None)
-    timeout = 600 if a.think else 120
+    timeout = a.timeout or (600 if a.think else 120)
     if a.json_mode:
         extra["response_format"] = {"type": "json_object"}
 
@@ -513,8 +513,13 @@ def cmd_generate(a):
         if a.sleep:
             time.sleep(a.sleep)
 
+    with open(out, "w", encoding="utf-8") as f:   # also when the loop stopped on its first question
+        for k in sorted(results):
+            f.write(json.dumps(results[k], ensure_ascii=False) + "\n")
     n_err = sum(1 for r in results.values() if r.get("error"))
     print(f"Saved {len(results)} records ({n_err} errors) to {out}")
+    if n_err:
+        print("  records with errors are retried the next time you run the same command")
 
 
 # ------------------------------------------------------------------ scoring
@@ -862,6 +867,7 @@ def main(argv=None):
     g.add_argument("--force", action="store_true", help="run even if golden set has errors")
     g.add_argument("--sources", default="data/sources.csv", help="agent: table for resolve_chemical")
     g.add_argument("--max-tool-calls", type=int, default=6, help="agent: tool-call budget per question")
+    g.add_argument("--timeout", type=int, default=0, help="seconds to wait for one model reply (default 120, 600 with --think)")
 
     s = sub.add_parser("score")
     s.add_argument("runs", nargs="+")
