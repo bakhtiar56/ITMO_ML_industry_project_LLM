@@ -1,0 +1,134 @@
+{
+ "559c46e975947479f93f2b8129b42b6b612ba83d": {
+  "verdict": "correct",
+  "reason": "Matches the reference values and closed-cup method; added 'Method: CC' is consistent and not contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "495ad568cf7a8ec8015d0f02d3d05e9ea73bb586": {
+  "verdict": "correct",
+  "reason": "States yes and that methanol is miscible with water; extra detail about complete mixing in all proportions is consistent with the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "cde01b0eb7a8d8d6ae1ef241645a08e6316b3a92": {
+  "verdict": "correct",
+  "reason": "Matches the reference values and units exactly.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "19e2458b3f715d7bf651945d104f6183b80b2cee": {
+  "verdict": "correct",
+  "reason": "States yes and that isopropanol is a liquid, matching the reference; SDS citation is extra correct detail.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "db9c5357f48a90fecd6bcb92e9f770528956082b": {
+  "verdict": "correct",
+  "reason": "Assistant states the same lower 3 vol% and upper 16 vol% limits with matching units and no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "ee898afe9dbe14a5b3f6381327a29cdb577e9913": {
+  "verdict": "correct",
+  "reason": "Matches the reference: states hexane is not soluble/immiscible in water; extra SDS section detail is consistent and non-contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "f8dcc7df94f1f1d1df8bbe604ee962344f1e53bc": {
+  "verdict": "correct",
+  "reason": "Assistant states dichloromethane is a liquid at room temperature, matching the reference; no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "be7a7867a6fc3f9e930a8e64ac7acf117b9b41e8": {
+  "verdict": "correct",
+  "reason": "States the pH is < 1, matching the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "24b594af882ff08e1817fccef170d54eb83f04c4": {
+  "verdict": "correct",
+  "reason": "Quotes the reference requirement and accurately notes no specific glove material is specified; no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "cb92fa9f9d735cbf1fd69ad39330de9f1a6a833d": {
+  "verdict": "incorrect",
+  "reason": "It says a face shield is not specifically required and omits the key reference fact that the SDS requires face protection (Sections 2/7), effectively giving the wrong yes/no.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "ac0dcc7f839a298ded6f3cb5c3814796dc43fcc5": {
+  "verdict": "correct",
+  "reason": "Matches the reference: answers No, includes appropriate protective eyeglasses/chemical safety goggles, tight-sealing goggles, and face protection shield; extra regulatory detail does not contradict.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "b7eefff8f2f9a53c7335578fde164dbf4344010e": {
+  "verdict": "correct",
+  "reason": "Includes all key reference facts: eyeglasses/chemical goggles, protective gloves and clothing, and NIOSH/MSHA or EN 149 respirator if exposure limits are exceeded or symptoms occur. Extra details do not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "b629ed8ec1c03ab18fe6706572d5f9e0a613fe5f": {
+  "verdict": "correct",
+  "reason": "Includes the yes decision, OSHA 29 CFR 1910.134 / EN 149 guidance, and the NIOSH/MSHA or EN 149 approved respirator condition; added filter detail does not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "ec478b580acbb7d8b07c7b142fb3d0c8395128ff": {
+  "verdict": "correct",
+  "reason": "Matches the reference: SDS specifies no glove material, only appropriate protective gloves/clothing; correctly notes nitrile suitability is not confirmed.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "e036e73db19aa7059ab39a906f9ab03542989c65": {
+  "verdict": "correct",
+  "reason": "Includes both reference key facts (Ceiling 300 ppm; TWA 200 ppm) and only adds clearly labeled vacated OSHA values, which do not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "68eefbf0943e8cbf0d809909b0904382fbfa193a": {
+  "verdict": "correct",
+  "reason": "Includes both vacated ceiling values (0.1 ppm and 0.3 mg/m3) and notes they are vacated; extra 'Skin' detail does not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "cca366be772ff9b496f82fe427722f3f5e191c45": {
+  "verdict": "correct",
+  "reason": "Includes both reference values with units (TWA 200 ppm, STEL 250 ppm) and adds only extra correct detail (Skin notation); no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "6a03c4b9f020943ff9f69c86f95dfb1883ebc90d": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, NIOSH IDLH is 300 ppm; extra component clarification does not contradict.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "6e18734e1a84d5776cabd2b64f7cd91776e7bcbe": {
+  "verdict": "correct",
+  "reason": "Includes the reference ceiling limits (50 ppm and 240 mg/m3) and only adds clearly marked vacated TWA detail, which does not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "bcb5dac904abf099eb4bac2ddbbfadc3417a9824": {
+  "verdict": "correct",
+  "reason": "Includes the reference's yes decision and the current OSHA PEL values (TWA 25 ppm, STEL 125 ppm); extra vacated PEL details are labeled as vacated and do not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "519a59afd61ad9b6d373afa21f3d8259942881a2": {
+  "verdict": "correct",
+  "reason": "Matches the reference: says no, cites Section 10 incompatible materials listing strong acids for sodium hypochlorite, and advises against storing next to acid. No contradiction; only minor broadening from strong acids to acids, which is consistent with the reference decision.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "491b3fcecbd882fc1bb67b124612898439e0f951": {
+  "verdict": "correct",
+  "reason": "Matches the reference: says no, sodium azide is incompatible with acids, and hydrochloric acid is an acid; extra SDS detail is correct and non-contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ }
+}
