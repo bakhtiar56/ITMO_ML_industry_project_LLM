@@ -130,6 +130,39 @@ def test_first_json_object():
     assert first_json_object("none") is None
 
 
+def native(tool, **args):
+    return {"content": "", "tool_calls": [{"type": "function", "function": {"name": tool, "arguments": json.dumps(args)}}]}
+
+
+def fake_llm_raw(replies):
+    """Like fake_llm, but each reply is a dict merged into the response (for native tool calls)."""
+    seen = []
+
+    def llm(messages):
+        seen.append(messages)
+        r = replies[min(len(seen), len(replies)) - 1]
+        base = {"content": "", "reasoning": "", "latency_s": 0.01, "usage": {}, "finish_reason": "stop", "tool_calls": None}
+        return {**base, **(r if isinstance(r, dict) else {"content": r})}
+    return llm
+
+
+def test_native_tool_calls_groq_style():
+    llm = fake_llm_raw([native("resolve_chemical", name="acetone"),
+                        native("search_sds", doc="acetone_fisher", query="flash point", section=9),
+                        final(False, "-20 C", ["acetone_fisher_s09_p05"])])
+    r = run_agent("flash point of acetone?", TOOLS, llm, PROMPT)
+    assert r["stop_reason"] == "final" and r["schema_ok"] and r["n_tool_calls"] == 2
+    assert all(s["native_call"] for s in r["steps"][:2])
+
+
+def test_native_final_called_as_tool_and_rejected_call():
+    llm = fake_llm_raw([{"content": "", "provider_error": "HTTP 400: tool call validation failed: unknown tool lookup"},
+                        native("final", refused=True, answer="Not in the SDS.", citations=[])])
+    r = run_agent("q", TOOLS, llm, PROMPT)
+    assert r["refused"] and r["stop_reason"] == "final"
+    assert "rejected your tool call" in r["steps"][0]["error"]
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in list(globals().items()):

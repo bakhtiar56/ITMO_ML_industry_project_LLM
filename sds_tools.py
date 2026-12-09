@@ -256,6 +256,12 @@ class SDSTools:
             return {"ok": False, "error": f"{name} failed: {type(e).__name__}: {e}"}
 
 
+def openai_tools():
+    """TOOL_SPECS in the OpenAI `tools` format, for providers with native function calling."""
+    return [{"type": "function", "function": {"name": s["name"], "description": s["description"],
+                                              "parameters": s["parameters"]}} for s in TOOL_SPECS]
+
+
 def tools_prompt_block():
     """Tool contracts + section map, rendered for the system prompt."""
     lines = ["Tools (call exactly one per reply):"]

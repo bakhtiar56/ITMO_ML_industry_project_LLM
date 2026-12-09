@@ -22,9 +22,13 @@ Arguments are validated against the JSON schema before the tool runs; a bad call
 not from our test questions; the manual list is `bleach`, `household bleach`, `ammonia`, `rubbing alcohol`.
 
 ## Loop (`agent.py`)
-- Provider-independent JSON protocol: `{"tool":..., "args":...}` or `{"final": {...}}`. Native
-  function calling is not used because the Qwen (vLLM) and NVIDIA GLM endpoints may not enable it;
-  the same protocol for all three models keeps the comparison fair.
+- Two ways to send the same tool calls, one loop: Qwen and GLM write `{"tool":..., "args":...}` /
+  `{"final": {...}}` as JSON text (their vLLM / NVIDIA endpoints are not guaranteed to have native tool
+  calling enabled). gpt-oss on Groq is trained to call tools natively and Groq rejects such calls
+  unless the request has a `tools` parameter (HTTP 400 `tool_use_failed`), so for Groq the same
+  `TOOL_SPECS` are sent as native `tools` and each native call is converted to the same action.
+  Validation, budget, tracing and final-answer checks are identical; `tool_transport` in each record
+  says which way the calls were sent. A call the API rejects is returned to the model as a format error.
 - Only the first JSON object of a reply is executed and stored in the history, so a model cannot
   write fabricated tool results.
 - Budget: 6 tool calls, 9 model calls; 3 format errors → stop and refuse.

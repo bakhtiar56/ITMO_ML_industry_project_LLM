@@ -366,6 +366,7 @@ def chat(provider, messages, temperature=0.0, max_tokens=None, extra=None, retri
         if not reasoning:
             reasoning = "\n".join(re.findall(r"<think>(.*?)</think>", content, re.S))
         return {"content": content, "reasoning": reasoning, "usage": data.get("usage", {}),
+                "tool_calls": msg.get("tool_calls"),
                 "latency_s": round(latency, 3), "finish_reason": data["choices"][0].get("finish_reason")}
 
 
@@ -447,6 +448,27 @@ def cmd_generate(a):
     if a.json_mode:
         extra["response_format"] = {"type": "json_object"}
 
+    if a.mode == "agent":
+        agent_extra = dict(extra)
+        if a.provider in NATIVE_TOOL_PROVIDERS:
+            # gpt-oss on Groq is trained to emit native tool calls; without a `tools` parameter Groq
+            # rejects them (HTTP 400 tool_use_failed). Same contracts as the JSON protocol.
+            from sds_tools import openai_tools
+            agent_extra.update(tools=openai_tools(), tool_choice="auto")
+        rec_transport = "native" if a.provider in NATIVE_TOOL_PROVIDERS else "json"
+
+        def agent_llm(m):
+            try:
+                return chat(a.provider, m, temperature=a.temperature, max_tokens=max_tokens,
+                            extra=agent_extra, timeout=timeout)
+            except RuntimeError as e:
+                # a malformed native call is the model's mistake, not a transport error:
+                # give it back to the agent loop as a format error so the model can correct itself
+                if "tool_use_failed" in str(e) or "tool call validation failed" in str(e):
+                    return {"content": "", "reasoning": "", "usage": {}, "latency_s": 0.0,
+                            "finish_reason": "tool_use_failed", "tool_calls": None, "provider_error": str(e)[:300]}
+                raise
+
     results = dict(done)
     for i, g in enumerate(todo, 1):
         rec = {"id": g["id"], "question": g["question"], "category": g["category"],
@@ -455,13 +477,11 @@ def cmd_generate(a):
                "model": PROVIDERS[a.provider]["model"], "mode": a.mode, "prompt_version": prompt_version, "thinking": thinking, "temperature": a.temperature,
                "top_k": a.k if a.mode == "rag" else 0,
                "max_tool_calls": a.max_tool_calls if a.mode == "agent" else None,
+               "tool_transport": rec_transport if a.mode == "agent" else None,
                "ts": datetime.now(timezone.utc).isoformat(timespec="seconds")}
         if a.mode == "agent":
             try:
-                res = run_agent(g["question"], tools,
-                                lambda m: chat(a.provider, m, temperature=a.temperature, max_tokens=max_tokens,
-                                               extra=extra, timeout=timeout),
-                                system_rag, max_tool_calls=a.max_tool_calls)
+                res = run_agent(g["question"], tools, agent_llm, system_rag, max_tool_calls=a.max_tool_calls)
                 rec.update(res, reasoning_chars=len(res["reasoning"]), error=None)
             except Exception as e:
                 rec.update(error=str(e))
@@ -797,6 +817,7 @@ def cmd_score(a):
 
 # ------------------------------------------------------------------ cli
 DEFAULT_AGENT_PROMPT = "prompts/agent_v1.txt"
+NATIVE_TOOL_PROVIDERS = {"groq"}      # providers whose agent calls go through the native `tools` parameter
 SUITE_VERSIONS = {                       # name -> (generate args, run-file stem)
     "baseline": ([], "rag"),
     "A": (["--prompt", "prompts/rag_v2.txt"], "rag_v2"),
@@ -897,4 +918,4 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    main()
+    main()

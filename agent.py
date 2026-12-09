@@ -42,6 +42,22 @@ def first_json_object(text):
     return None
 
 
+def native_call_to_obj(tool_calls):
+    """First native tool call (OpenAI format) -> our action object. Used for models that call tools
+    natively (gpt-oss on Groq); the contracts, validation and budget are the same as for JSON calls."""
+    fn = (tool_calls[0] or {}).get("function") or {}
+    args = fn.get("arguments") or "{}"
+    if isinstance(args, str):
+        try:
+            args = json.loads(args)
+        except json.JSONDecodeError:
+            args = {"_unparsed": args}
+    name = fn.get("name", "")
+    if name == "final":                                   # model "called" the answer as a tool
+        return {"final": args}
+    return {"tool": name, "args": args}
+
+
 def read_action(obj):
     """Map a reply object to ('tool', name, args) | ('final', payload) | ('invalid', why)."""
     if obj is None:
@@ -115,8 +131,10 @@ def run_agent(question, tools, llm, system_template, max_tool_calls=MAX_TOOL_CAL
             reasoning.append(resp["reasoning"])
         step = {"n": n_llm, "latency_s": resp["latency_s"], "usage": resp.get("usage"),
                 "finish_reason": resp.get("finish_reason")}
-        obj = first_json_object(resp["content"])
+        native = bool(resp.get("tool_calls"))
+        obj = native_call_to_obj(resp["tool_calls"]) if native else first_json_object(resp["content"])
         act = read_action(obj)
+        step["native_call"] = native
 
         if act[0] == "final":
             final = act[1]
@@ -125,6 +143,8 @@ def run_agent(question, tools, llm, system_template, max_tool_calls=MAX_TOOL_CAL
             stop = "final"
             break
 
+        if act[0] == "invalid" and resp.get("provider_error"):
+            act = ("invalid", f"the API rejected your tool call ({resp['provider_error'][:200]})")
         if act[0] == "invalid":
             n_bad += 1
             step.update(action="invalid", error=act[1], content=resp["content"][:500])
