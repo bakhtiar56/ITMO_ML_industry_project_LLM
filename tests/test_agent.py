@@ -163,6 +163,21 @@ def test_native_final_called_as_tool_and_rejected_call():
     assert "rejected your tool call" in r["steps"][0]["error"]
 
 
+def test_answer_recovered_from_rejected_call():
+    # Groq rejected a call to a made-up tool "json" but returned the model's text in failed_generation
+    recovered = {"content": final(True, "Prices are not in an SDS.", []),
+                 "provider_error": "HTTP 400: tool call validation failed: attempted to call tool 'json'"}
+    r = run_agent("price of acetone?", TOOLS, fake_llm_raw([recovered]), PROMPT)
+    assert r["stop_reason"] == "final" and r["refused"] and r["schema_ok"]
+    assert "provider_error" in r["steps"][0]
+
+
+def test_openai_tools_include_final():
+    from sds_tools import openai_tools
+    names = [t["function"]["name"] for t in openai_tools()]
+    assert names == ["resolve_chemical", "search_sds", "final"]
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in list(globals().items()):

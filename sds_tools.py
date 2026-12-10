@@ -256,10 +256,30 @@ class SDSTools:
             return {"ok": False, "error": f"{name} failed: {type(e).__name__}: {e}"}
 
 
-def openai_tools():
-    """TOOL_SPECS in the OpenAI `tools` format, for providers with native function calling."""
+# For native tool calling only: models like gpt-oss deliver their answer as a tool call too. Without a
+# declared tool for it they invent one (e.g. "json") and the API rejects the call. Same contract as the
+# {"final": {...}} object of the JSON protocol.
+FINAL_SPEC = {
+    "name": "final",
+    "description": "Submit your final answer (or refusal). Call it exactly once, when you are done.",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "refused": {"type": "boolean"},
+            "answer": {"type": "string"},
+            "citations": {"type": "array", "items": {"type": "string"},
+                          "description": "chunk ids returned by search_sds; empty when refused"},
+        },
+        "required": ["refused", "answer", "citations"], "additionalProperties": False,
+    },
+}
+
+
+def openai_tools(include_final=True):
+    """TOOL_SPECS (+ the final-answer tool) in the OpenAI `tools` format, for native function calling."""
+    specs = TOOL_SPECS + ([FINAL_SPEC] if include_final else [])
     return [{"type": "function", "function": {"name": s["name"], "description": s["description"],
-                                              "parameters": s["parameters"]}} for s in TOOL_SPECS]
+                                              "parameters": s["parameters"]}} for s in specs]
 
 
 def tools_prompt_block():

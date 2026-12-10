@@ -135,6 +135,8 @@ def run_agent(question, tools, llm, system_template, max_tool_calls=MAX_TOOL_CAL
         obj = native_call_to_obj(resp["tool_calls"]) if native else first_json_object(resp["content"])
         act = read_action(obj)
         step["native_call"] = native
+        if resp.get("provider_error"):
+            step["provider_error"] = resp["provider_error"][:300]   # kept in the trace even if recovered
 
         if act[0] == "final":
             final = act[1]
@@ -143,8 +145,10 @@ def run_agent(question, tools, llm, system_template, max_tool_calls=MAX_TOOL_CAL
             stop = "final"
             break
 
-        if act[0] == "invalid" and resp.get("provider_error"):
-            act = ("invalid", f"the API rejected your tool call ({resp['provider_error'][:200]})")
+        if resp.get("provider_error"):
+            if act[0] == "invalid":
+                act = ("invalid", f"the API rejected your tool call ({resp['provider_error'][:200]}). "
+                                  "Call only the declared tools; to give your answer, call the tool named final")
         if act[0] == "invalid":
             n_bad += 1
             step.update(action="invalid", error=act[1], content=resp["content"][:500])

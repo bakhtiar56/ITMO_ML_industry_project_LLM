@@ -29,6 +29,10 @@ not from our test questions; the manual list is `bleach`, `household bleach`, `a
   `TOOL_SPECS` are sent as native `tools` and each native call is converted to the same action.
   Validation, budget, tracing and final-answer checks are identical; `tool_transport` in each record
   says which way the calls were sent. A call the API rejects is returned to the model as a format error.
+- Native transport also declares a `final` tool (schema = the answer contract). Without it, gpt-oss tried
+  to send its refusal to a made-up tool `json`, Groq rejected it 3 times and the agent stopped
+  (2/50 questions, ids 43 and 48, first run kept in `runs/archive/`). If the API still rejects a call,
+  the text the model generated (`failed_generation`) is read by the same JSON parser before giving up.
 - Only the first JSON object of a reply is executed and stored in the history, so a model cannot
   write fabricated tool results.
 - Budget: 6 tool calls, 9 model calls; 3 format errors → stop and refuse.

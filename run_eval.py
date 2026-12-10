@@ -358,7 +358,7 @@ def chat(provider, messages, temperature=0.0, max_tokens=None, extra=None, retri
             time.sleep(delay); delay = min(delay * 2, 60)
             continue
         if r.status_code != 200:
-            raise RuntimeError(f"HTTP {r.status_code}: {r.text[:500]}")
+            raise RuntimeError(f"HTTP {r.status_code}: {r.text[:4000]}")
         data = r.json()
         msg = data["choices"][0]["message"]
         content = msg.get("content") or ""
@@ -455,7 +455,7 @@ def cmd_generate(a):
             # rejects them (HTTP 400 tool_use_failed). Same contracts as the JSON protocol.
             from sds_tools import openai_tools
             agent_extra.update(tools=openai_tools(), tool_choice="auto")
-        rec_transport = "native" if a.provider in NATIVE_TOOL_PROVIDERS else "json"
+        rec_transport = "native+final" if a.provider in NATIVE_TOOL_PROVIDERS else "json"
 
         def agent_llm(m):
             try:
@@ -465,8 +465,16 @@ def cmd_generate(a):
                 # a malformed native call is the model's mistake, not a transport error:
                 # give it back to the agent loop as a format error so the model can correct itself
                 if "tool_use_failed" in str(e) or "tool call validation failed" in str(e):
-                    return {"content": "", "reasoning": "", "usage": {}, "latency_s": 0.0,
-                            "finish_reason": "tool_use_failed", "tool_calls": None, "provider_error": str(e)[:300]}
+                    # Groq puts what the model tried to send in error.failed_generation; if that holds a
+                    # usable JSON action (e.g. the answer sent to a made-up tool) the loop can still read it
+                    failed = ""
+                    try:
+                        failed = json.loads(str(e).split(": ", 1)[1])["error"].get("failed_generation") or ""
+                    except Exception:
+                        pass
+                    return {"content": failed if isinstance(failed, str) else json.dumps(failed),
+                            "reasoning": "", "usage": {}, "latency_s": 0.0, "finish_reason": "tool_use_failed",
+                            "tool_calls": None, "provider_error": str(e)[:300]}
                 raise
 
     results = dict(done)
