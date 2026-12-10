@@ -1,0 +1,68 @@
+{
+ "4a38522cbf632d1ef60e05f24a0b286541d36a0f": {
+  "verdict": "correct",
+  "reason": "States the reference flash point 40 \u00b0C / 104 \u00b0F; the added method note does not contradict it.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "13f2f511ea48f7b19c97115d31fe33000d125146": {
+  "verdict": "correct",
+  "reason": "Matches the reference: no, solid water stream/jet is unsuitable and may spread fire; water may be ineffective; water spray is suitable. Omits other extinguishing media but does not contradict and answers the question.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "4e357ea5f6cb416d5301e96e87b857fddb70c125": {
+  "verdict": "correct",
+  "reason": "Includes the no-vomiting decision, water, immediate medical attention, and nothing by mouth if unconscious; extra contraindication detail is consistent.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "53206090bb47fa4921d0ad0365149cb2fcf79dbc": {
+  "verdict": "correct",
+  "reason": "Gives the correct no decision and states combustibles must be kept away/not stored nearby; paper towels are combustible. No contradiction, though it omits the explicit oxidizer/fire-risk wording.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "54f7be0bb370ba85dbdb2533ea79514274dee8c3": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, Reproductive Toxicity Category 2; added hazard-statement detail is consistent and non-contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "161114aea1316d2a297b2bf7763030ab5e8f2c58": {
+  "verdict": "correct",
+  "reason": "Includes the reference key facts (TWA 1000 ppm and TWA 2400 mg/m3); extra values are explicitly labeled vacated and do not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "02614696e6f1c930ae6071a605285d9daf77e5d8": {
+  "verdict": "correct",
+  "reason": "Matches the reference exactly: ACGIH TWA 10 ppm and STEL 15 ppm, with no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "d2fb44337e4f4da7e375dd43a2135d109633ebcb": {
+  "verdict": "correct",
+  "reason": "Matches the reference: says no, cites strong bases as incompatible with acetic acid, and identifies lye as a strong base; extra detail is not contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "02ad1c62db59bfdc0bb20ccf722f3584f72eaa98": {
+  "verdict": "correct",
+  "reason": "Matches the reference: says no, cites acetonitrile SDS listing bases as incompatible, and identifies sodium hydroxide as a base; extra Section 10/storage detail is consistent.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "d14c922a87007469e9bae3333cca1463685774ae": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, Skin Sensitization Category 1; extra SDS detail is consistent and non-contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "0c7e72645adb2c7450518ddf8409ae19d1211af3": {
+  "verdict": "correct",
+  "reason": "Matches the reference: says no, do not store in metal containers, keep only in original container; extra SDS detail does not contradict.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ }
+}

@@ -130,5 +130,119 @@
   "reason": "Matches the reference: says no, sodium azide is incompatible with acids, and hydrochloric acid is an acid; extra SDS detail is correct and non-contradictory.",
   "judge": "judge",
   "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "ac7a28fae1a30b65cfcc32e54f2de719cfc4daf4": {
+  "verdict": "correct",
+  "reason": "Includes the key recommendation (NIOSH/MSHA or EN 149 approved respirator when exposure limits are exceeded or symptoms occur) and adds compatible AX/EN371 filter detail; no contradiction. Minor omission of the OSHA 29 CFR 1910.134 citation does not change the respirator type.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "17b34f2caccacf6c0ba1cbeb53ddee05045cf923": {
+  "verdict": "correct",
+  "reason": "Matches the reference's 'No' decision and conveys the same hazard: nitric acid is incompatible with alcohols/organic/combustible materials and can cause fire, so ethanol must not be stored with it. No contradiction; extra detail is accurate.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "4fff1bfcb3ef6c40804f6a81082a84371e5ef549": {
+  "verdict": "correct",
+  "reason": "Matches the reference: says yes, identifies strong bases as incompatible with sulfuric acid, and correctly applies that to sodium hydroxide; extra SDS detail is consistent and non-contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "db3460d87b978de28f14f5d210a84e829f191bcf": {
+  "verdict": "correct",
+  "reason": "Matches the reference: says no, cites strong oxidizing agents as incompatible, and advises against storage near oxidizers; extra SDS detail is consistent.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "720f84c1835161195faf7fd890f4843332a77dc9": {
+  "verdict": "correct",
+  "reason": "Matches the reference yes decision and incompatibility with organic materials, with consistent extra SDS detail.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "0dbf5dbf4c06579d67f283846b58ccbf15af8c53": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, ammonium hydroxide is incompatible with acids and should be stored away from them; extra SDS detail is consistent.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "172f62649b2de01dc4ad5ad07624ef3edd6fcb12": {
+  "verdict": "correct",
+  "reason": "Includes immediate rinsing with plenty of water under eyelids for at least 15 minutes and getting medical attention; extra physician advice does not contradict.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "bf20ad52e3a14c1cc2a93b9939918645c1bbbb80": {
+  "verdict": "correct",
+  "reason": "Includes immediate flushing with plenty of water for at least 15 minutes, removal/washing of contaminated clothing and gloves including inside before reuse, and immediate medical attention; no contradictions.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "d748b957b557ef0c57d0f60309ec68169178bd2e": {
+  "verdict": "correct",
+  "reason": "Matches all key facts: fresh air, oxygen if breathing difficult, no mouth-to-mouth, pocket mask with one-way valve/other respiratory device, immediate medical attention. Extra SDS-to-doctor advice is harmless.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "75656f989e0feaeba896d472108cc068aad32749": {
+  "verdict": "correct",
+  "reason": "Includes all key facts: immediate rinse with plenty of water, under eyelids, at least 15 minutes, and medical attention; extra SDS detail is correct and non-contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "28675364acbe20f0f8aa6bd9dbdc87dae3408a8c": {
+  "verdict": "correct",
+  "reason": "Includes fresh air, artificial respiration if not breathing, no mouth-to-mouth, pocket mask/one-way valve or respiratory device, and immediate medical attention; added qualifier does not contradict the reference for inhalation.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "477a2dd08d5c7f45d1a9e0732de5b7fcd9b2731a": {
+  "verdict": "correct",
+  "reason": "Includes all reference extinguishing agents (CO2, dry chemical, dry sand, alcohol-resistant foam); extra water-mist cooling detail does not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "aebeaf7f661df6ee71caae55f8566af3142d482a": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes as water spray, water spray is suitable, and the SDS warns water may be ineffective; extra detail is consistent and non-contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "109386018584d557c2cbd43616b1d5a8f6268976": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, CO2 is suitable for acetone fire; extra extinguishing media listed are consistent and non-contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "3fc974dcbd67c6f8e2fb11a606725c208c398da7": {
+  "verdict": "correct",
+  "reason": "States the signal word is Danger, matching the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "26400a5da2c749d407fd60572ab891cb7e60c65d": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, Category 2, IARC 2B, NTP Reasonably Anticipated, ACGIH A3, OSHA listed (shown as X), Mexico A3. Extra parenthetical detail does not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "c46ac41c5b6f4626824a44b1534162c72f365116": {
+  "verdict": "correct",
+  "reason": "All reference hazard classes and categories are present; extra target-organ and signal-word details do not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "d1d357e3602389f745afe88bf9e394c695f94c25": {
+  "verdict": "correct",
+  "reason": "Matches the reference yes/no decision and all four Category 3 acute toxicity classifications; extra hazard statement/signal word detail is consistent and non-contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "e2d7ac0dc85141d98ffd9f724fe36b3cb1c1336e": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, Reproductive Toxicity Category 2, and 'suspected of damaging fertility' is equivalent to possible risk of impaired fertility. Prop 65 detail is extra but not contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
  }
 }
