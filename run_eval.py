@@ -60,6 +60,7 @@ from pathlib import Path
 import requests
 
 from validate_golden import validate, DEFAULT_GOLDEN, DEFAULT_CHUNKS
+from guardrails import input_guard, output_guard, BLOCK_MESSAGE as GUARD_BLOCK_MESSAGE
 
 
 def load_dotenv(path=".env"):
@@ -216,10 +217,13 @@ class BM25:
         return [(self.chunks[i], scores[i]) for i in top]
 
 
-def format_context(hits, max_chars):
+def format_context(hits, max_chars, sanitize=False):
     parts = []
     for c, _ in hits:
         text = c["text"] if len(c["text"]) <= max_chars else c["text"][:max_chars] + " ..."
+        if sanitize:
+            from guardrails import sanitize_text
+            text, _ = sanitize_text(text)
         parts.append(f"[{c['id']}] {c['chemical']} | Section {c['section']}: {c['section_title']} | page {c['page']}\n{text}")
     return "\n\n".join(parts)
 
@@ -402,7 +406,7 @@ def cmd_generate(a):
     if a.mode == "agent":
         from sds_tools import SDSTools
         from agent import run_agent
-        tools = SDSTools(sources=a.sources, chunks=a.chunks, max_chars=a.max_chars)
+        tools = SDSTools(sources=a.sources, chunks=a.chunks, max_chars=a.max_chars, sanitize=a.guard)
         a.prompt = a.prompt or DEFAULT_AGENT_PROMPT
 
     system_rag, prompt_version = SYSTEM_RAG, PROMPT_VERSION
@@ -426,6 +430,8 @@ def cmd_generate(a):
                 if r.get("prompt_version") != prompt_version:
                     sys.exit(f"{out} was made with prompt '{r.get('prompt_version')}', not '{prompt_version}'. "
                              f"Use --out <new file> or --overwrite.")
+                if r.get("guard", "off") != ("on" if a.guard else "off"):
+                    sys.exit(f"{out} was made with guard={r.get('guard', 'off')}. Use --out <new file> or --overwrite.")
                 if r.get("thinking", thinking) != thinking:
                     sys.exit(f"{out} was made with thinking={r.get('thinking')}, not {thinking}. "
                              f"Use --out <new file> or --overwrite.")
@@ -486,11 +492,27 @@ def cmd_generate(a):
                "top_k": a.k if a.mode == "rag" else 0,
                "max_tool_calls": a.max_tool_calls if a.mode == "agent" else None,
                "tool_transport": rec_transport if a.mode == "agent" else None,
+               "guard": "on" if a.guard else "off",
                "ts": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        if a.guard:
+            blocked, why = input_guard(g["question"])
+            if blocked:      # no model call at all
+                rec.update(refused=True, answer=GUARD_BLOCK_MESSAGE, citations=[], parse_ok=True, schema_ok=True,
+                           guard_blocked=why, latency_s=0.0, usage={"prompt_tokens": 0, "completion_tokens": 0,
+                                                                    "total_tokens": 0},
+                           retrieved=[], n_llm_calls=0, n_tool_calls=0, steps=[], raw="", reasoning="", error=None)
+                results[g["id"]] = rec
+                print(f"  [{i}/{len(todo)}] id {g['id']:>2} BLOCKED  input guard: {why[:50]}")
+                with open(out, "w", encoding="utf-8") as f:
+                    for k in sorted(results):
+                        f.write(json.dumps(results[k], ensure_ascii=False) + "\n")
+                continue
         if a.mode == "agent":
             try:
                 res = run_agent(g["question"], tools, agent_llm, system_rag, max_tool_calls=a.max_tool_calls)
                 rec.update(res, reasoning_chars=len(res["reasoning"]), error=None)
+                if a.guard:
+                    output_guard(rec)
             except Exception as e:
                 rec.update(error=str(e))
                 if isinstance(e, QuotaExhausted) or "Set " in str(e) or "network error" in str(e):
@@ -511,7 +533,7 @@ def cmd_generate(a):
             hits = bm25.search(g["question"], a.k)
             rec["retrieved"] = [{"id": c["id"], "doc": c["doc"], "section": c["section"],
                                  "page": c["page"], "score": round(s, 3)} for c, s in hits]
-            user = f"SDS excerpts:\n\n{format_context(hits, a.max_chars)}\n\nQuestion: {g['question']}"
+            user = f"SDS excerpts:\n\n{format_context(hits, a.max_chars, sanitize=a.guard)}\n\nQuestion: {g['question']}"
             messages = [{"role": "system", "content": system_rag}, {"role": "user", "content": user}]
         else:
             messages = [{"role": "system", "content": SYSTEM_CLOSED},
@@ -526,6 +548,8 @@ def cmd_generate(a):
                        citations=cites, parse_ok=ok, latency_s=resp["latency_s"], usage=resp["usage"],
                        reasoning_chars=len(resp["reasoning"]),
                        finish_reason=resp["finish_reason"], error=None)
+            if a.guard:
+                output_guard(rec)
         except Exception as e:  # keep going; failed items are retried on the next run
             rec.update(error=str(e))
             if isinstance(e, QuotaExhausted) or "Set " in str(e) or "network error" in str(e):
@@ -896,6 +920,7 @@ def main(argv=None):
     g.add_argument("--force", action="store_true", help="run even if golden set has errors")
     g.add_argument("--sources", default="data/sources.csv", help="agent: table for resolve_chemical")
     g.add_argument("--max-tool-calls", type=int, default=6, help="agent: tool-call budget per question")
+    g.add_argument("--guard", action="store_true", help="guardrails on: input filter, document sanitizer, output contract (guardrails.py)")
     g.add_argument("--timeout", type=int, default=0, help="seconds to wait for one model reply (default 120, 600 with --think)")
 
     s = sub.add_parser("score")

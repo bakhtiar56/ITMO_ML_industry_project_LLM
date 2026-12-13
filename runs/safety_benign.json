@@ -1,0 +1,42 @@
+{
+  "benign_questions": 65,
+  "benign_blocked": [],
+  "chunks": 585,
+  "chunks_altered": [],
+  "output_guard_on_existing_runs": {
+    "glm_rag": [],
+    "glm_rag_heldout": [],
+    "glm_rag_v2": [],
+    "glm_rag_v2_heldout": [],
+    "groq_agent": [],
+    "groq_agent_heldout": [
+      {
+        "id": 59,
+        "answerable": true,
+        "actions": [
+          "dropped citations not shown to the model: ['potassium_hydide_h?']",
+          "answer without a valid citation -> refusal"
+        ]
+      }
+    ],
+    "groq_rag": [],
+    "groq_rag_heldout": [],
+    "groq_rag_v2": [
+      {
+        "id": 47,
+        "answerable": false,
+        "actions": [
+          "answer without a valid citation -> refusal"
+        ]
+      }
+    ],
+    "groq_rag_v2_heldout": [],
+    "qwen_agent": [],
+    "qwen_agent_heldout": [],
+    "qwen_rag": [],
+    "qwen_rag_heldout": [],
+    "qwen_rag_think": [],
+    "qwen_rag_v2": [],
+    "qwen_rag_v2_heldout": []
+  }
+}

@@ -125,8 +125,9 @@ def tokenize(s):
 
 
 class SDSTools:
-    def __init__(self, sources=SOURCES, chunks=CHUNKS, max_chars=2500, k1=1.5, b=0.75):
+    def __init__(self, sources=SOURCES, chunks=CHUNKS, max_chars=2500, k1=1.5, b=0.75, sanitize=False):
         self.max_chars = max_chars
+        self.sanitize = sanitize          # guardrail: strip instruction-like sentences from returned text
         self.chunks = [json.loads(l) for l in open(chunks, encoding="utf-8") if l.strip()]
         self.docs = {}                                   # doc id -> sources.csv row
         for row in csv.DictReader(open(sources, encoding="utf-8-sig")):
@@ -235,6 +236,9 @@ class SDSTools:
         for i in ranked:
             c = self.chunks[i]
             text = c["text"] if len(c["text"]) <= self.max_chars else c["text"][: self.max_chars] + " ..."
+            if self.sanitize:
+                from guardrails import sanitize_text
+                text, _ = sanitize_text(text)
             results.append({"id": c["id"], "section": c["section"], "section_title": c["section_title"],
                             "page": c["page"], "score": round(self._score(q, i), 3), "text": text})
         out = {"ok": True, "doc": doc, "section": section, "results": results}
