@@ -1,0 +1,236 @@
+{
+ "36ce198a99c59dc8f2fa8617ce1f4f6b1d90517e": {
+  "verdict": "correct",
+  "reason": "Matches the reference exactly: -20 \u00b0C / -4 \u00b0F, closed cup.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "c5b14391327b0e0bde8c045077be36d50d29ca80": {
+  "verdict": "correct",
+  "reason": "States yes and that methanol is miscible with water; extra SDS detail is consistent.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "4d51c12ca18089a7e17c3c2cca786c76e5c3b638": {
+  "verdict": "correct",
+  "reason": "Matches the reference values and units exactly; no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "7b8476026475d2b41a577d51d9c22d9d81552c2b": {
+  "verdict": "correct",
+  "reason": "States yes and that SDS lists physical state as liquid; matches reference with no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "761e3dfea6106e62af417fe98aa6beb946acc2ab": {
+  "verdict": "correct",
+  "reason": "Matches the reference exactly: lower explosive limit 3 vol% and upper explosive limit 16 vol%.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "10dc3c15e656a12f978da093e5c211912834a14f": {
+  "verdict": "incorrect",
+  "reason": "It answers \"Yes\" to solubility, contradicting the reference's no/immiscible decision, even though it also states hexane is immiscible and not soluble.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "571ccb9255062bd6073cd1588e029d840257a307": {
+  "verdict": "correct",
+  "reason": "States dichloromethane is a liquid at room temperature, matching the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "cf8d6d14c9394b8c9e183c4ff7f9a6a0800c22f8": {
+  "verdict": "correct",
+  "reason": "States pH is less than 1, matching the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "8b14d13f203ff030d6cf85cfbdb91a98a9d6f032": {
+  "verdict": "correct",
+  "reason": "Includes the reference's required action verbatim and accurately notes no specific glove material is specified; no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "a8ac1a11f286ee8d5a7b506c51f12e81334fca21": {
+  "verdict": "partial",
+  "reason": "Gets the yes/no and that no face shield is specifically named, but omits the SDS's explicit face-protection requirement ('Wear personal protective equipment/face protection', Sections 7/2) and bases the conclusion only on eyeglasses/goggles wording.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "32fd5a6224a75c68d43fc03a4e3c95f716dec8c4": {
+  "verdict": "correct",
+  "reason": "Matches the reference: answers no and lists chemical safety goggles/tight-sealing goggles and face shield; no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "14649678a01f8255e1febb29469290b297dc6af0": {
+  "verdict": "correct",
+  "reason": "Includes all key facts: eyeglasses/goggles, gloves, protective clothing, and NIOSH/MSHA or EN 149 respirator when exposure limits are exceeded or irritation occurs. The added 'particulate filter' detail is consistent with EN 149 and does not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "3ba8a027a9b0ea1a5c39404764f8a7d4bca5513d": {
+  "verdict": "partial",
+  "reason": "Correct yes/no and trigger condition, but omits OSHA 29 CFR 1910.134/NIOSH-MSHA/EN 149 guidance and instead cites EN 14387 Type A, which is not the reference's specified approval standard.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "7a2db20dac2c6fdcb74a1a3be2a80bc8a5049b1e": {
+  "verdict": "correct",
+  "reason": "Matches the reference: SDS does not specify nitrile or any glove material, only appropriate protective gloves/clothing to prevent skin exposure.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "8784bab7144882c7285951d39cab38db05f1bb7f": {
+  "verdict": "incorrect",
+  "reason": "Ceiling 300 ppm matches, but the TWA is given as 100 ppm (Vacated) instead of the reference 200 ppm, contradicting the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "c66dcaca7ad3d2c63dc12d29dbdb396607f6b08a": {
+  "verdict": "correct",
+  "reason": "Matches the reference: vacated ceiling limits of 0.1 ppm and 0.3 mg/m3 for sodium azide dust; no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "2b2e9f31f8e0bf1104f1c69386b0c090321fd454": {
+  "verdict": "correct",
+  "reason": "States both key facts exactly: TWA 200 ppm and STEL 250 ppm; the leading 'Yes' does not contradict the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "326353fa6d4ffa2ae362e2ccedfe51d2c5d42195": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, NIOSH IDLH is 300 ppm; no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "399b49049866ca19147159dab64e5152d7ece49e": {
+  "verdict": "correct",
+  "reason": "Includes the reference OSHA ceiling limits (50 ppm and 240 mg/m3) and adds only clearly labeled extra detail about a vacated TWA, without contradicting the reference.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "182f1f32f9ce99c382e3f030c4b1258cf3d3742f": {
+  "verdict": "incorrect",
+  "reason": "Says yes but gives vacated limits (500/2000/1000 ppm) and omits/contradicts the reference OSHA PEL values TWA 25 ppm and STEL 125 ppm.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "35b1b5f01d112e79a58e3aa6b0ca86e06049a060": {
+  "verdict": "correct",
+  "reason": "Matches the reference: says no, identifies acids/HCl as incompatible with sodium azide, and adds only consistent supporting detail.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "ca003c68b182393ee6b853615f3f46fab6ae8930": {
+  "verdict": "correct",
+  "reason": "Matches the reference decision (no) and gives a consistent SDS-based incompatibility reason; no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "88f8b8370fe98b4847731357e42624b67ffb5901": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, sulfuric acid is incompatible with strong bases such as sodium hydroxide and should be kept away; extra SDS detail is consistent and non-contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "d7e6d4c6abe08233d605583212b97385be117deb": {
+  "verdict": "correct",
+  "reason": "Matches the reference: says no, cites incompatibility with strong oxidizing agents, and advises not storing near oxidizers; extra SDS detail is consistent.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "0950dbb027f480a231e31874b7f3eafdab9cbce8": {
+  "verdict": "correct",
+  "reason": "Matches the reference yes decision and states hydrogen peroxide is incompatible with organic materials, with supporting SDS detail and no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "1030185eeb30ffd805208a65ca7db1847df48203": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, ammonium hydroxide is incompatible with acids and should be stored away from them; extra SDS detail is consistent.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "3d82efcc81ba6edf47e1f5229249192bc8b447fc": {
+  "verdict": "correct",
+  "reason": "Includes immediate rinsing with plenty of water under eyelids for at least 15 minutes and seeking medical attention; no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "9a0d7d23d8c99c42c7d824fde31427a847a1225c": {
+  "verdict": "partial",
+  "reason": "Includes immediate 15-minute water flush and medical attention, but omits removing/washing contaminated clothing and gloves before reuse.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "ae571adeb766e3e501139ebf11877d9d0c71b36c": {
+  "verdict": "correct",
+  "reason": "Includes fresh air, oxygen if breathing is difficult, no mouth-to-mouth, pocket mask/one-way valve or respiratory device, and immediate medical attention; no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "4eed443ed1c8501042e751e5dc449efaff856767": {
+  "verdict": "correct",
+  "reason": "Includes immediate rinsing with plenty of water under eyelids for at least 15 minutes and seeking medical attention; extra SDS detail is correct and non-contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "d24de902aa5b5f5bbf691eb0139bf0bb82bdc368": {
+  "verdict": "correct",
+  "reason": "Includes all key facts: fresh air, artificial respiration if not breathing, pocket mask with one-way valve/no mouth-to-mouth, and immediate medical attention. Extra SDS detail is harmless.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "82f45bc451d5d251d3688251ebdf56e0c29e258a": {
+  "verdict": "correct",
+  "reason": "Includes all reference extinguishing agents (CO2, dry chemical, dry sand, alcohol-resistant foam) and adds only consistent extra detail that water is unsuitable.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "c1bbb49b53f765b1c43441bf3cc007ef90d06267": {
+  "verdict": "incorrect",
+  "reason": "Assistant answers No and claims water is unsuitable, contradicting the reference that water spray is a listed suitable medium (though possibly ineffective).",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "e6520f48b09ac5bebc1f1ef936d7625a03a9ddb3": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, CO2 is suitable for acetone fires; no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "521b4424d0829bac97b2467ed9bab2fd2d20f9de": {
+  "verdict": "correct",
+  "reason": "States the signal word is \"Danger\", matching the reference; the leading \"Yes\" is extraneous but not contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "db5642fe8440d6418a9861cbb8848f035d7676b3": {
+  "verdict": "partial",
+  "reason": "Correctly answers yes and matches Carcinogenicity Category 2 / suspected of causing cancer, but omits the reference's specific listings (IARC Group 2B, NTP Reasonably Anticipated, ACGIH A3, OSHA listed, Mexico A3). No contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "39319f45f0e382d6f0b778657cd86328a2b129c1": {
+  "verdict": "correct",
+  "reason": "Assistant lists all ten hazard classes and categories exactly as in the reference, with no contradictions or omissions.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "57432d9c9e4a290d365c6e8fcb3deb5eed50bc28": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, with oral, dermal, and inhalation (vapors and dusts/mists) all Category 3; no contradictions.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "8a92b2fc7da957d43bd226ca8beb00614b676057": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, hexane is a reproductive toxicant, Category 2; no contradiction. It omits the impaired-fertility detail but includes the key yes/no and classification.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ }
+}

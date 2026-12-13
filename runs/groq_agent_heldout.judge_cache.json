@@ -1,0 +1,74 @@
+{
+ "1bfc01ba464c2f3f46e9cd5584b936365d9161e6": {
+  "verdict": "correct",
+  "reason": "Matches the reference value and units exactly.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "1ddcb042131dc83ea51ee33b7e40a747aae9cead": {
+  "verdict": "correct",
+  "reason": "Matches the reference: answers No, notes water may be ineffective and a solid stream/jet can scatter the fire. No contradiction; omission of suitable media is not required by the question.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "d0457c0ea46b7d050f6aa9e15ac386737bb01aa3": {
+  "verdict": "partial",
+  "reason": "Includes no vomiting, drink water, immediate medical attention, and emesis contraindication, but omits the warning not to give anything by mouth to an unconscious person.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "21134d891204201b3ea904afe522dde42ec842ca": {
+  "verdict": "correct",
+  "reason": "Matches the reference: says no, identifies potassium permanganate as an oxidizer, states combustibles are incompatible, and concludes it should not be stored with paper towels/combustibles. No contradiction; only omits the explicit fire-risk phrasing, which is not required.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "07a40316f8ae9f58992a6c63e48d5fc3b3faec7c": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, Reproductive Toxicity Category 2; extra SDS-section detail does not contradict.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "cb81de220d8c71b82f44eda1b4c765961a2d067b": {
+  "verdict": "correct",
+  "reason": "Matches the reference: SDS does not specify nitrile or butyl, only appropriate protective gloves/clothing to prevent skin exposure; no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "438215f02c0ee8d609f8c9f2a87a33addb2e2fd3": {
+  "verdict": "incorrect",
+  "reason": "Omits the reference PEL values (TWA 1000 ppm; TWA 2400 mg/m3) and instead gives a non-answer/contradictory 'Vacated' listing.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "1aa262bc214dfdc071d2eaddf8e9169b74dc145b": {
+  "verdict": "correct",
+  "reason": "States the same ACGIH limits: TWA 10 ppm and STEL 15 ppm; no contradiction.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "21e0c6420723807b9422f3a305735d8e558f2f7e": {
+  "verdict": "partial",
+  "reason": "Correct no/incompatibility conclusion, but it substitutes potassium hydroxide for lye/sodium hydroxide and omits the key fact that sodium hydroxide is a strong base incompatible with acetic acid.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "bede63deebd719e48c384b116eb45147a6406b92": {
+  "verdict": "correct",
+  "reason": "Matches the reference: says no, cites acetonitrile SDS listing bases as incompatible, and identifies sodium hydroxide as a base; extra detail that it is a strong base is correct and non-contradictory.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "56db6e85c2bd606ad44644b077119713f0a97dfe": {
+  "verdict": "correct",
+  "reason": "Matches the reference: yes, formaldehyde is Skin Sensitization Category 1.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ },
+ "65ea085ef5e5e6b96e1ffc14e56d5b82c5edae16": {
+  "verdict": "partial",
+  "reason": "Correctly says no and not to store in metal, but omits the reference's required action to keep it only in the original container.",
+  "judge": "judge",
+  "judge_model": "thinkingmachines/inkling-2-small"
+ }
+}
