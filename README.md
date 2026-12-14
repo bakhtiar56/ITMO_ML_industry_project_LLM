@@ -9,8 +9,9 @@ and the assistant refuses when the SDS does not answer the question.
 together, which PPE to wear, how to extinguish a fire, what to do after exposure) and who needs the answer the SDS
 actually gives, with a citation they can check.
 
-**Results in one table** (main set, 41 answerable + 9 should-refuse questions, LLM judge; full tables in
-[docs/results.md](docs/results.md)):
+**Evaluation report:** [docs/evaluation_report.md](docs/evaluation_report.md) (baseline and versions, retrieval
+vs answer, cost and latency, error analysis, security results). **Results in one table** (main set, 41 answerable +
+9 should-refuse questions, LLM judge; full tables in [docs/results.md](docs/results.md)):
 
 | | baseline (prompt v1 + BM25) | A (prompt v2 + BM25) | **B (tool agent)** |
 |---|---|---|---|
