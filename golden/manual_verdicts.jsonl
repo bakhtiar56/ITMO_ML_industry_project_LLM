@@ -1,0 +1,1 @@
+{"run": "groq_agent", "id": 11, "verdict": "correct", "by": "team (confirm before freeze)", "reason": "Judge call failed on every attempt. Answer names a NIOSH/MSHA or EN 149 approved respirator (Type AX filter) and states the condition (exposure limits exceeded or irritation), which is the key fact of the gold; graded by the rules in HANDOFF section 9."}

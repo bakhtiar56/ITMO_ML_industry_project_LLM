@@ -1,0 +1,6 @@
+# Top-level dependencies. requirements.txt pins the exact versions we ran with.
+requests
+pdfplumber
+pdfminer.six
+pypdfium2
+gradio

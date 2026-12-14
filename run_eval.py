@@ -53,6 +53,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -303,8 +304,39 @@ class QuotaExhausted(RuntimeError):
     pass
 
 
-def chat(provider, messages, temperature=0.0, max_tokens=None, extra=None, retries=6,
-         rate_retries=30, timeout=120):
+TRACE_FILE = Path("runs/traces/calls.jsonl")
+TRACE_CTX = {}          # set by generate/score: which run, question and purpose the next call belongs to
+
+
+def chat(provider, messages, **kw):
+    """Every model call goes through here and is appended to runs/traces/calls.jsonl (block 6):
+    when, which run/question/purpose, provider, model, latency, tokens, finish reason, status.
+    Prompts and answers are not duplicated here: they are in the run files."""
+    t0 = time.time()
+    entry = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), **TRACE_CTX, "provider": provider,
+             "model": PROVIDERS.get(provider, {}).get("model"), "n_messages": len(messages)}
+    try:
+        resp = _chat(provider, messages, **kw)
+        u = resp.get("usage") or {}
+        entry.update(status="ok", latency_s=resp.get("latency_s"), wall_s=round(time.time() - t0, 3),
+                     prompt_tokens=u.get("prompt_tokens"), completion_tokens=u.get("completion_tokens"),
+                     total_tokens=u.get("total_tokens"), finish_reason=resp.get("finish_reason"),
+                     native_tool_calls=len(resp.get("tool_calls") or []))
+        return resp
+    except Exception as e:
+        entry.update(status="error", wall_s=round(time.time() - t0, 3), error=str(e)[:300])
+        raise
+    finally:
+        try:
+            TRACE_FILE.parent.mkdir(parents=True, exist_ok=True)
+            with open(TRACE_FILE, "a", encoding="utf-8") as f:
+                f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        except OSError:
+            pass
+
+
+def _chat(provider, messages, temperature=0.0, max_tokens=None, extra=None, retries=6,
+          rate_retries=30, timeout=120):
     cfg = PROVIDERS[provider]
     fallbacks = cfg.get("key_fallback", [])
     fallbacks = [fallbacks] if isinstance(fallbacks, str) else fallbacks
@@ -485,6 +517,7 @@ def cmd_generate(a):
 
     results = dict(done)
     for i, g in enumerate(todo, 1):
+        TRACE_CTX.update(run=Path(out).stem, id=g["id"], purpose="generate")
         rec = {"id": g["id"], "question": g["question"], "category": g["category"],
                "answerable": g["answerable"], "gold_answer": g["gold_answer"],
                "gold_citation": g["gold_citation"], "provider": a.provider,
@@ -608,7 +641,9 @@ def judge(provider, r, cache, cache_path=None):
     key = hashlib.sha1(json.dumps([model, r["question"], r["gold_answer"], r["answer"]]).encode()).hexdigest()
     if key in cache:
         return cache[key]
-    prompt = JUDGE_PROMPT.format(question=r["question"], gold=r["gold_answer"], pred=r["answer"])
+    # NFKC turns narrow no-break spaces and similar characters (e.g. "EN\u202f149") into plain ones
+    norm = lambda x: unicodedata.normalize("NFKC", x or "")
+    prompt = JUDGE_PROMPT.format(question=r["question"], gold=norm(r["gold_answer"]), pred=norm(r["answer"]))
     temp = float(os.environ.get("JUDGE_TEMPERATURE", "0")) if provider == "judge" else 0.0
     resp = chat(provider, [{"role": "user", "content": prompt}], temperature=temp)
     t = THINK_RE.sub("", resp["content"])
@@ -626,6 +661,17 @@ def judge(provider, r, cache, cache_path=None):
         if cache_path:          # save right away: Ctrl-C loses at most one verdict
             cache_path.write_text(json.dumps(cache, indent=1), encoding="utf-8")
     return result
+
+
+MANUAL_VERDICTS = "golden/manual_verdicts.jsonl"
+
+
+def manual_verdicts():
+    """(run, id) -> recorded human verdict, for answers the LLM judge repeatedly failed to score."""
+    p = Path(MANUAL_VERDICTS)
+    if not p.exists():
+        return {}
+    return {(v["run"], v["id"]): v for v in (json.loads(l) for l in open(p, encoding="utf-8") if l.strip())}
 
 
 GOLD_FILES = ("golden/fixed.jsonl", "golden/heldout.jsonl")
@@ -723,6 +769,7 @@ def score_file(path, judge_provider=None):
             gp = polarity(r["gold_answer"])
             s["polarity_ok"] = (polarity(r["answer"]) == gp) if gp else None
             if judge_provider:
+                TRACE_CTX.update(run=Path(path).stem, id=r["id"], purpose="judge")
                 try:
                     j = judge(judge_provider, r, cache, cache_path)
                     s["judge"] = j["verdict"]; s["judge_reason"] = j["reason"]
@@ -731,6 +778,11 @@ def score_file(path, judge_provider=None):
                     judge_provider = None
                 except Exception as e:
                     print(f"  judge failed on id {r['id']}: {e}")
+                if s.get("judge") in (None, "unparsed"):
+                    hv = manual_verdicts().get((Path(path).stem, r["id"]))
+                    if hv:     # the judge could not score it: use the team's recorded verdict, marked as human
+                        s.update(judge=hv["verdict"], judge_reason=f"HUMAN ({hv['by']}): {hv['reason']}", judge_source="human")
+                        print(f"  id {r['id']}: judge unavailable -> human verdict '{hv['verdict']}' from {MANUAL_VERDICTS}")
         elif r["answerable"] and r["refused"]:
             s["judge"] = "incorrect" if judging else None
         lat = r.get("latency_s"); s["latency_s"] = lat
@@ -759,6 +811,7 @@ def summarize(per):
     m = {
         "n": len(per), "errors": len(per) - len(ok),
         "parse_ok": mean(s["parse_ok"] for s in ok),
+        "judge_by_human": sum(1 for s in ok if s.get("judge_source") == "human"),
         "schema_valid": mean(s.get("schema_ok") for s in ok),
         "refusal_acc": mean(s["refusal_correct"] for s in ok),
         "unanswerable_refused": mean(s["refused"] for s in una),       # refusal recall
