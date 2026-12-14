@@ -136,7 +136,7 @@ def build():
             btn = gr.Button("Ask", variant="primary", scale=1)
         with gr.Row():
             version = gr.Radio(["B: agent with tools", "A: RAG (BM25 top-5)"], value="B: agent with tools", label="Version")
-            provider = gr.Dropdown(["qwen", "groq", "glm"], value="qwen", label="Model (qwen needs the university VPN)")
+            provider = gr.Dropdown(["qwen", "groq"], value="qwen", label="Model (qwen needs the university VPN)")
             guard = gr.Checkbox(value=True, label="Guardrails")
         gr.Examples(EXAMPLES, inputs=q)
         answer = gr.Markdown()

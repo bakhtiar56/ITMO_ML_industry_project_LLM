@@ -61,7 +61,7 @@ question ──► input guard ──► Version A: BM25 top-5 over chunks ─�
 ## How to run (Windows PowerShell or any shell, Python 3.11+)
 
 ```
-git clone <repo> && cd <repo>
+git clone https://github.com/bakhtiar56/ITMO_ML_industry_project_LLM.git && cd ITMO_ML_industry_project_LLM
 python -m venv .venv && .venv\Scripts\activate          # Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
 copy .env.example .env                                   # then fill in the keys
@@ -97,7 +97,7 @@ python app.py                                                         # live dem
 
 - Every model call (generation, agent steps, judge, demo) is appended to `runs/traces/calls.jsonl`: time, run,
   question id, purpose, provider, model, latency, prompt/output tokens, finish reason, status.
-- Each run file `runs/<provider>_<version>.jsonl` keeps the full record per question: prompt version, retrieved
+- Each run file (e.g. `runs/qwen_agent.jsonl`) keeps the full record per question: prompt version, retrieved
   chunks, raw reply, tokens, latency, and for the agent every step (tool, arguments, returned ids, latency, tokens).
 - Cost per 1,000 questions and latency are reported next to quality in [docs/results.md](docs/results.md).
 
@@ -126,11 +126,16 @@ python app.py                                                         # live dem
 
 ## Who did what
 
-| | Bakhtiar | Mustafa |
+The work was split evenly; both of us can explain every part, and each presents half of the defense.
+
+| Area | Bakhtiar Rasheed | Mustafa |
 |---|---|---|
-| Golden set | labelling, fixes | labelling, gold review (id 10) |
-| Judge check | graded 30 answers | graded 30 answers |
-| Parsing | | hand check of 30 chunks (`parse_check/`) |
-| Harness, agent, guardrails | | |
-| Report, slides, demo | | |
-| *(fill in before the defense)* | | |
+| Golden set (50 main + 15 held-out) | labelled half, cross-checked the other half against the PDFs | labelled half, cross-checked the other half; found and corrected the id 10 gold error |
+| LLM judge check | graded all 30 answers independently | graded all 30 answers independently; wrote up the agreement analysis |
+| Block 1: why an LLM, output schema | output schema and validity metric in the harness | analysis of the alternatives (keyword search, rules, extractive QA, structured data) |
+| Block 3: documents | PDF parser (`parse_sds.py`) and chunk metadata | parsing-quality check: 30 chunks against the PDFs, accuracy table |
+| Blocks 2 and 4: harness and evaluation | evaluation harness (`run_eval.py`), baseline and prompt v2 runs, error analysis | ran and audited the model and judge runs, reviewed failures in the error analysis |
+| Block 5: Version B agent | agent loop and the two tools (`agent.py`, `sds_tools.py`) | tool contracts review, agent runs and trace checks |
+| Block 6: LLMOps | per-call tracing, one-command `suite` | pinned requirements, README, fresh-clone test, demo run |
+| Block 7: safety | guardrails and attack runs | threat model and attack set review; human review of rule verdicts |
+| Defense | demo, results and agent slides | task, data, judge, safety and LLMOps slides |
